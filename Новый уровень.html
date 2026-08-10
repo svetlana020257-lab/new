@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<!-- saved from url=(0046)file:///C:/Users/vasil/Downloads/index_39.html -->
+<html lang="ru"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D0C">
+<title>Новый уровень</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="./Новый уровень_files/css2" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0D0C; --panel:#141715; --panel-2:#1B201D; --line:#262C29;
+  --text:#EAE7E1; --muted:#8B918C; --dim:#5E6461;
+  --accent:#E3A93C; --accent-dim:#8A6A24;
+  --green:#5C9C77; --yellow:#C9A22E; --red:#C85B41;
+  --s1:#6D7C9E; --s2:#C08A5A; --s3:#C85B41; --s4:#8768AC; --s5:#5F8FA0; --s6:#5C9C77;
+  --cold:#5C9C77; --tired:#6D7C9E; --tilt:#C85B41; --fear:#8768AC; --prove:#C9902F;
+  --r:14px;
+  --display:'Unbounded',system-ui,sans-serif;
+  --body:'Golos Text',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.hidden{display:none !important}
+
+/* шапка и навигация */
+.top{position:sticky;top:0;z-index:30;background:rgba(11,13,12,.93);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top-in{max-width:780px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.brand{font-family:var(--display);font-size:15px;letter-spacing:-.01em;line-height:1.1}
+.brand span{display:block;font-family:var(--mono);font-size:10px;color:var(--dim);
+  letter-spacing:.14em;text-transform:uppercase;margin-top:3px}
+.who{margin-left:auto;text-align:right;font-size:13px;color:var(--muted)}
+.who b{display:block;color:var(--text);font-weight:500}
+.linkout{font-size:12px;color:var(--dim);text-decoration:underline}
+.back{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.back svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+.prog{margin-left:auto;font-family:var(--mono);font-size:10px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;
+  background:rgba(11,13,12,.96);backdrop-filter:blur(10px);
+  border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:11px 4px 13px;font-size:11px;color:var(--dim);
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  border-top:2px solid transparent;margin-top:-1px}
+nav button .ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6}
+nav button[aria-current="true"]{color:var(--accent);border-top-color:var(--accent)}
+@media(min-width:760px){
+  nav{position:sticky;top:63px;bottom:auto;border-top:none;border-bottom:1px solid var(--line);
+      max-width:780px;margin:0 auto;padding:0 18px}
+  nav button{flex:0 0 auto;flex-direction:row;gap:8px;font-size:14px;padding:12px 16px;
+             border-top:none;border-bottom:2px solid transparent;margin:0}
+  nav button[aria-current="true"]{border-bottom-color:var(--accent)}
+}
+
+main{max-width:780px;margin:0 auto;padding:26px 18px 96px}
+@media(min-width:760px){main{padding-bottom:60px}}
+
+/* типографика */
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--dim);margin-bottom:12px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(25px,6.2vw,36px);
+  letter-spacing:-.025em;line-height:1.12;margin:0 0 18px}
+h2{font-family:var(--display);font-weight:400;font-size:21px;letter-spacing:-.015em;
+  line-height:1.25;margin:46px 0 14px}
+h3{font-size:17px;font-weight:600;margin:28px 0 8px}
+p{margin:0 0 14px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:58ch}
+.small{font-size:14px;color:var(--muted)}
+.tiny{font-family:var(--mono);font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--dim)}
+
+.lede{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:0 var(--r) var(--r) 0;padding:18px 20px}
+.lede .tiny{margin-bottom:8px}
+.lede p{margin:0;font-size:17px}
+
+.goals{margin:22px 0 0;display:grid;gap:10px}
+.goal{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:15px}
+.goal svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2;margin-top:5px}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:18px 0}
+.ex{border-left:2px solid var(--line);padding:2px 0 2px 16px;margin:16px 0;color:var(--muted);font-size:15px}
+.ex b{color:var(--text);font-weight:500}
+blockquote{margin:22px 0;padding:0 0 0 20px;border-left:3px solid var(--accent);
+  font-family:var(--display);font-weight:400;font-size:18px;line-height:1.45;letter-spacing:-.01em}
+.note{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:14px 16px;font-size:14px;color:var(--muted);margin-top:14px}
+.note b{color:var(--text);font-weight:500}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--accent);color:#151107;font-weight:600;font-size:15px;
+  padding:13px 20px;border-radius:10px}
+.btn:hover{background:#EFB851}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:var(--dim);background:var(--panel-2)}
+.btn.wide{width:100%}
+.btn.sm{padding:9px 14px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.danger{color:var(--tilt)}
+
+label.f{display:block;margin-bottom:14px}
+label.f .q{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+label.f .hint{display:block;font-size:12px;color:var(--dim);margin-bottom:7px}
+input[type=text],input[type=date],input[type=url],textarea{
+  width:100%;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:10px;padding:11px 13px;font-size:15px;resize:vertical}
+textarea{min-height:78px;line-height:1.45}
+input:focus,textarea:focus{border-color:var(--accent-dim);outline:none}
+.err-inline{color:#F2B5A5;font-size:14px;margin-top:10px}
+
+/* медиа-слоты */
+.media{display:grid;gap:12px;margin:26px 0 8px}
+@media(min-width:680px){.media{grid-template-columns:1fr 1fr}}
+.slot{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.slot-head{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line)}
+.slot-head svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:1.7}
+.slot-head b{font-size:14px;font-weight:600}
+.frame{aspect-ratio:16/9;background:var(--panel-2);position:relative}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.slot-foot{padding:11px 16px;font-size:13px;color:var(--muted)}
+.blank{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:10px;text-align:center;padding:20px;color:var(--dim)}
+.blank svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.4}
+.blank span{font-size:13px;max-width:26ch;line-height:1.45}
+
+/* интерактив в уроке */
+.do{background:linear-gradient(180deg,rgba(227,169,60,.06),transparent);
+  border:1px solid var(--accent-dim);border-radius:var(--r);padding:20px;margin:22px 0}
+.do .tiny{color:var(--accent);margin-bottom:10px}
+.do p:last-child{margin-bottom:0}
+.words{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.word{font-family:var(--mono);font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:9px 14px}
+.reveal{margin-top:14px;background:var(--panel-2);border:1px solid var(--line);
+  border-radius:10px;padding:12px 16px}
+.reveal summary{font-size:14px;color:var(--accent)}
+
+.signals{display:grid;gap:8px;margin:16px 0}
+@media(min-width:560px){.signals{grid-template-columns:1fr 1fr}}
+.sig{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:15px}
+.sig b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--accent);margin-bottom:5px;font-weight:600}
+
+.chain{display:grid;margin:20px 0}
+.link{display:grid;grid-template-columns:28px 1fr;gap:14px;padding-bottom:16px}
+.link:last-child{padding-bottom:0}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--red);margin:7px auto 0;position:relative;z-index:1}
+.link .rail{position:relative}
+.link .rail::after{content:'';position:absolute;left:50%;top:16px;bottom:-4px;width:2px;
+  background:var(--line);transform:translateX(-50%)}
+.link:last-child .rail::after{display:none}
+.link b{font-size:15px;font-weight:600;display:block}
+.link span{font-size:14px;color:var(--muted)}
+
+.strats{display:grid;gap:10px;margin:18px 0}
+.strat{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:15px 17px 15px 52px;position:relative}
+.strat::before{content:attr(data-n);position:absolute;left:17px;top:15px;
+  font-family:var(--mono);font-size:13px;color:var(--accent)}
+.strat b{display:block;font-size:16px;margin-bottom:5px}
+.strat span{font-size:14px;color:var(--muted)}
+.strat .chk{display:block;margin-top:10px;padding-left:13px;border-left:2px solid var(--accent);
+  color:var(--text);font-size:14px}
+
+.zones{display:grid;gap:10px;margin:20px 0}
+.zone{border:1px solid var(--c);border-radius:var(--r);overflow:hidden;
+  background:color-mix(in srgb,var(--c) 7%,transparent)}
+.zone-h{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--c)}
+.zone-h i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+.zone-h b{font-size:15px}
+.zone-h em{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:10px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.zone-b{padding:14px 16px;font-size:15px}
+.zone-b p{margin:0 0 10px}
+.zone-b p:last-child{margin:0}
+.zone-b ul{margin:8px 0 0;padding-left:20px;color:var(--muted);display:grid;gap:5px;font-size:14px}
+
+.stages{margin:20px 0;display:grid}
+.stage{display:grid;grid-template-columns:44px 1fr;gap:16px;padding-bottom:22px}
+.stage:last-child{padding-bottom:0}
+.rail{position:relative;display:flex;justify-content:center}
+.rail i{position:absolute;top:34px;bottom:-6px;width:2px;background:var(--line)}
+.stage:last-child .rail i{display:none}
+.num{width:34px;height:34px;border-radius:50%;background:var(--panel);
+  border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:600;flex:none;z-index:1}
+.stage h3{margin:4px 0 6px;font-size:17px}
+.stage p{font-size:15px;margin:0 0 10px;color:var(--muted)}
+.stage p b{color:var(--text);font-weight:500}
+.stage .marker{font-size:14px;color:var(--text);border-left:2px solid var(--c);
+  padding-left:14px;margin:12px 0 0}
+.stage .marker span{color:var(--muted)}
+
+.qs{counter-reset:q;display:grid;gap:9px;margin:18px 0}
+.q{counter-increment:q;background:var(--panel);border:1px solid var(--line);
+  border-radius:10px;padding:14px 16px 14px 52px;position:relative;font-size:16px}
+.q::before{content:counter(q);position:absolute;left:16px;top:14px;
+  font-family:var(--mono);font-size:13px;color:var(--accent)}
+.q em{display:block;font-style:normal;font-size:13px;color:var(--dim);margin-top:5px}
+
+.takeaways{display:grid;gap:10px;margin:18px 0}
+.tk{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;font-size:15px}
+.tk svg{width:16px;height:16px;stroke:var(--accent);fill:none;stroke-width:2;margin-top:5px}
+.tk.off svg{stroke:var(--dim)}
+
+details{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px 18px;margin:18px 0}
+details[open]{padding-bottom:6px}
+summary{cursor:pointer;font-weight:600;font-size:15px;list-style:none;display:flex;
+  align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';font-family:var(--mono);color:var(--dim)}
+details[open] summary::after{content:'–'}
+details p{margin-top:12px}
+details.reveal{padding:12px 16px}
+
+/* домашка */
+.hw{background:linear-gradient(180deg,rgba(227,169,60,.07),transparent);
+  border:1px solid var(--accent-dim);border-radius:var(--r);padding:20px;margin-top:30px}
+.hw h2{margin:8px 0 6px}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  padding:3px 8px;border-radius:5px;border:1px solid var(--line);color:var(--dim)}
+.badge.sent{color:var(--accent);border-color:var(--accent-dim)}
+.badge.done{color:var(--green);border-color:var(--green)}
+.fb{border-left:2px solid var(--accent);padding:8px 0 8px 12px;margin-top:12px;font-size:14px}
+.spread{display:flex;gap:12px;align-items:baseline;justify-content:space-between}
+
+/* список уроков */
+.lesson{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:flex-start}
+.lesson + .lesson{margin-top:10px}
+.lesson:hover{border-color:var(--dim)}
+.lesson.locked{opacity:.55;cursor:default}
+.lesson .n{font-family:var(--mono);font-size:12px;color:var(--accent);padding-top:3px;flex:none}
+.lesson .t{flex:1}
+.lesson .t b{display:block;font-weight:600;font-size:16px;margin-bottom:3px}
+.lesson .t span{display:block;font-size:14px;color:var(--muted)}
+.lesson .t .meta{margin-top:7px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+
+/* дневник */
+.entry{border-left:3px solid var(--c,var(--line));background:var(--panel);
+  border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.entry + .entry{margin-top:9px}
+.entry .d{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.08em}
+.entry .s{margin:5px 0 0;font-size:15px}
+.entry .more{margin-top:10px;font-size:14px;color:var(--muted);display:grid;gap:7px}
+.entry .more[hidden]{display:none}
+.entry .more b{color:var(--text);font-weight:500}
+.states{display:flex;flex-wrap:wrap;gap:8px}
+.state-btn{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;
+  display:flex;align-items:center;gap:8px;background:var(--panel-2);color:var(--muted)}
+.state-btn .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;margin:0}
+.state-btn[aria-pressed="true"]{color:var(--text);border-color:var(--c);
+  background:color-mix(in srgb,var(--c) 14%,transparent)}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--c);margin:0}
+.stat-row{display:flex;gap:26px;flex-wrap:wrap}
+.stat .n{font-family:var(--display);font-size:30px;line-height:1;letter-spacing:-.02em}
+.stat .l{font-size:12px;color:var(--muted);margin-top:5px}
+
+/* карта */
+.map{overflow-x:auto;padding-bottom:4px}
+.map-grid{display:grid;grid-template-columns:auto repeat(7,1fr);gap:5px;min-width:300px}
+.map-lab{font-family:var(--mono);font-size:9px;color:var(--dim);display:flex;align-items:center;
+  justify-content:flex-end;padding-right:7px;letter-spacing:.08em}
+.map-head{font-family:var(--mono);font-size:9px;color:var(--dim);text-align:center;letter-spacing:.08em}
+.cell{aspect-ratio:1;border-radius:5px;background:var(--panel-2);border:1px solid var(--line)}
+.cell.filled{border-color:transparent}
+.cell.future{opacity:.35}
+.cell.today{box-shadow:0 0 0 2px var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px}
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:grid;grid-template-columns:104px 1fr 34px;gap:10px;align-items:center;font-size:13px}
+.bar-track{height:7px;background:var(--panel-2);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--c);border-radius:4px}
+.bar-num{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right}
+
+/* люди */
+.person{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:15px 16px}
+.person + .person{margin-top:9px}
+.prog-bar{height:5px;background:var(--panel-2);border-radius:3px;overflow:hidden;margin-top:9px}
+.prog-bar i{display:block;height:100%;background:var(--accent)}
+.task{background:var(--panel-2);border-radius:10px;padding:14px}
+.task + .task{margin-top:10px}
+
+/* модалка и тост */
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(6,7,7,.72);
+  display:flex;align-items:flex-end;justify-content:center}
+.sheet-in{background:var(--bg);border:1px solid var(--line);border-radius:18px 18px 0 0;
+  width:100%;max-width:640px;max-height:92vh;overflow-y:auto;
+  padding:20px 18px calc(26px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.sheet{align-items:center;padding:24px}.sheet-in{border-radius:18px}}
+.sheet-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;
+  position:sticky;top:-20px;background:var(--bg);padding:6px 0 10px;z-index:2}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:60;
+  background:var(--panel-2);border:1px solid var(--line);border-radius:10px;
+  padding:11px 16px;font-size:14px;max-width:90vw}
+.toast.err{border-color:var(--tilt);color:#F2B5A5}
+.empty{text-align:center;padding:34px 18px;color:var(--muted)}
+.empty h3{color:var(--text);margin-bottom:6px}
+@media (prefers-reduced-motion:no-preference){
+  .view{animation:in .22s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+
+<!-- ВХОД -->
+<section id="login" class="view">
+  <main style="padding-top:14vh">
+    <div class="eyebrow">Тренинг · закрытый доступ</div>
+    <h1>новый уровень</h1>
+    <p class="lead">Уроки, домашние задания и дневник решений. Вход только по личному коду участника.</p>
+    <div class="card">
+      <label class="f">
+        <span class="q">Код доступа</span>
+        <span class="hint">Его прислал куратор в личку</span>
+        <input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Например, ANDREY7">
+      </label>
+      <button class="btn wide" id="loginBtn">Войти</button>
+      <div id="loginErr" class="err-inline hidden"></div>
+    </div>
+    <p class="small" style="margin-top:16px">Код не подходит — напишите куратору: <span id="curTg">@assistant_sv</span></p>
+  </main>
+</section>
+
+<!-- ПРИЛОЖЕНИЕ -->
+<div id="app" class="hidden">
+  <header class="top"><div class="top-in" id="topbar"></div></header>
+
+  <nav id="nav">
+    <button data-view="lessons" aria-current="true"><svg class="ic" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"></path><path d="M8 9h8M8 13h5"></path></svg>Уроки</button>
+    <button data-view="diary"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"></path></svg>Дневник</button>
+    <button data-view="map"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>Карта</button>
+    <button data-view="people" class="hidden"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"></circle><path d="M3 20a6 6 0 0112 0M16 6a3 3 0 010 6M18 20a6 6 0 00-2-4"></path></svg>Люди</button>
+  </nav>
+
+  <main>
+    <section id="v-lessons" class="view"></section>
+    <section id="v-lesson" class="view hidden"></section>
+    <section id="v-diary" class="view hidden"></section>
+    <section id="v-map" class="view hidden"></section>
+    <section id="v-people" class="view hidden"></section>
+  </main>
+</div>
+
+<div id="sheet" class="sheet hidden"><div class="sheet-in" id="sheetIn"></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+/**
+ * Содержимое уроков. Тексты живут здесь, а даты, ссылки и доступы — в таблице.
+ * Чтобы добавить урок: новый ключ по номеру из листа «Уроки».
+ */
+window.LESSONS = {
+
+1: {
+  lede: 'Вы не стали слабее или глупее. Ваша нервная система работает в режиме повышенной угрозы — и это временно меняет то, как работает мозг.',
+  goals: [
+    'Поймёте, почему решения даются тяжелее, чем год назад, — и почему дело не в вас',
+    'Найдёте, на какой стадии кризиса вы находитесь прямо сейчас',
+    'Соберёте карту своей ситуации: что давит, что вы не контролируете, что осталось'
+  ],
+  body: `
+  <h2>Кризис — это не событие</h2>
+
+  <p>Принято считать, что кризис начинается в конкретный день: ушёл ключевой клиент, развалилось партнёрство, случился кассовый разрыв, распался брак. Событие ставят в точку отсчёта.</p>
+  <p>Событие — не начало. Это момент, когда стало <i>видно</i>, что старая система больше не работает.</p>
+  <p><b>Кризис начинается тогда, когда привычные способы справляться перестают давать результат.</b> Иногда за месяцы до события.</p>
+
+  <div class="ex"><b>Механика и электрокар.</b> Двадцать лет за рулём механики: нога сама жмёт сцепление, рука сама переключает передачу. Пересядьте на электрокар — ни сцепления, ни передач. Вы разучились водить? Нет. Мозг просто продолжает пользоваться старой картой привычек, а её больше не к чему приложить.</div>
+
+  <div class="ex"><b>Капитан в шторм.</b> Двадцать лет по знакомому маршруту, все течения и мели наизусть. Ночью шторм, компас сбоит, берега не видно. Он за одну ночь стал плохим капитаном — или изменилась погода?</div>
+
+  <h3>Стресс создаёт не событие, а оценка</h3>
+  <p>Ричард Лазарус и Сьюзан Фолкман описали механизм, который называется когнитивной оценкой. Мозг непрерывно и без вашего участия задаёт себе два вопроса: <i>что происходит</i> и <i>смогу ли я с этим справиться</i>. Как только ответ на второй перестаёт быть очевидным, нервная система переходит в другой режим.</p>
+  <p>Поэтому двое теряют одинаковую сумму, и для одного это досадная неприятность, а для другого — крушение.</p>
+
+  <h3>Ловушка, в которую вы почти наверняка уже попадали</h3>
+  <p>«Раньше я соображал быстрее». «Раньше решения давались легче». Звучит как честная самооценка, а на деле сравниваются два разных состояния.</p>
+  <p>Марафонец на первом, десятом и сороковом километре бежит с разной скоростью. Смотреть только на скорость — он сдал. Помнить про дистанцию — он просто прошёл сорок километров.</p>
+
+  <h3>Кризис требует стать другим, а не сильнее</h3>
+  <p>Роберт Киган описывал развитие человека как цепочку этапов, на каждом из которых прежняя система взглядов перестаёт вмещать новую сложность. Пока вы решаете новую задачу старым способом, вы живёте в постоянном напряжении.</p>
+
+  <div class="ex"><b>Спортсмен.</b> В пятнадцать выигрывает за счёт скорости, в двадцать пять — за счёт силы, в тридцать пять — за счёт опыта. Играя в тридцать пять так же, как в пятнадцать, он начнёт проигрывать. Не потому, что стал хуже. Игра стала другой.</div>
+
+  <div class="ex"><b>Типичный случай.</b> Владелец производства годами лично держал все решения: сам договаривался, сам контролировал, сам тушил пожары. Компания выросла втрое — начались срывы, работа до ночи, раздражение на сотрудников. Его собственный диагноз: «я перестал справляться». Настоящий: он управляет компанией на восемьдесят человек так, как управлял компанией на двадцать.</div>
+
+  <p>Момент, когда старая стратегия перестала работать, почти невозможно заметить изнутри — именно она когда-то сделала вас успешным.</p>
+
+  <div class="do">
+    <div class="tiny">Проверьте на себе</div>
+    <p>Представьте: сегодня вечером всё разрешается само. Деньги вернулись, клиенты вернулись, конфликты закончились, здоровье в порядке.</p>
+    <p><b>Окажетесь ли вы в похожем кризисе снова?</b></p>
+    <p class="small">Почти все отвечают: да, с высокой вероятностью. Потому что исчезли последствия, а система осталась прежней.</p>
+  </div>
+
+  <blockquote>Кризис заканчивается не тогда, когда исчезают проблемы. Он начинает заканчиваться тогда, когда появляется новая модель понимания происходящего.</blockquote>
+
+  <p>Вопрос «почему это случилось со мной» отправляет искать виноватых. Вопрос «какие теперь работают правила» отправляет вперёд.</p>
+
+  <h2>Почему голова перестаёт тянуть</h2>
+
+  <div class="do">
+    <div class="tiny">Сделайте прямо сейчас · 1 минута</div>
+    <p>Запомните три слова. Не записывайте.</p>
+    <div class="words"><span class="word">лимон</span><span class="word">самолёт</span><span class="word">собака</span></div>
+    <p>Теперь посчитайте в уме: <b>17 × 24</b>. Без калькулятора.</p>
+    <p>Пока считаете — представьте, что параллельно происходит вот это. Банк присылает, что счёт заморожен. Звонит бухгалтер: отчёты не сходятся, зарплату выдать нельзя. Клиент пишет «у нас тут неприятности». Партнёр заходит в кабинет: надо срочно обсудить. Ребёнок пишет: забери меня, я заболел.</p>
+    <p><b>Не прокручивая назад — какие были три слова?</b></p>
+    <details class="reveal"><summary>Показать ответ</summary>
+      <p class="small">Лимон, самолёт, собака. Если вспомнили не все — вы не поглупели за минуту. У вас перегрузилась рабочая память.</p>
+    </details>
+  </div>
+
+  <p>Этот эффект длился меньше минуты. Кризис держит вас в нём месяцами.</p>
+
+  <h3>Мозг не ломается — он меняет приоритеты</h3>
+  <p>Диспетчерская городской службы в обычный день спокойно распределяет машины и планирует маршруты на неделю вперёд. Начинаются одновременно пожар, крупная авария и наводнение — и всё второстепенное отправляется в ожидание. Не потому, что диспетчер плохой.</p>
+  <p>За быстрое обнаружение угрозы отвечает миндалевидное тело — чувствительная сигнализация. Исследования Джозефа Леду показали, что она запускает реакцию раньше, чем кора успевает обработать происходящее. Организм уже спасается, а вы ещё не поняли, от чего.</p>
+
+  <blockquote>Мозг не знает, что у вас кассовый разрыв. Он знает только, что что-то важное под угрозой.</blockquote>
+
+  <h3>Что отключается первым</h3>
+  <p>Электрокар при низком заряде сначала выключает подогрев сидений, потом ограничивает мощность. Мозг при нехватке ресурса поступает так же — и первыми под нож идут самые дорогие функции:</p>
+  <div class="takeaways">
+    <div class="tk off"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>творческое мышление</span></div>
+    <div class="tk off"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>стратегическое мышление</span></div>
+    <div class="tk off"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>долгосрочные решения</span></div>
+    <div class="tk off"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>гибкость</span></div>
+    <div class="tk off"><svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg><span>способность видеть несколько вариантов сразу</span></div>
+  </div>
+  <p>Память, внимание и концентрация уходят следом. Эми Арнстен показала, что при высоком стрессе префронтальная кора работает менее эффективно, а управление перехватывают древние системы быстрых автоматических реакций.</p>
+  <p>Отсюда парадокс, из-за которого кризис так изматывает: холодная голова становится наименее доступна ровно тогда, когда она нужнее всего.</p>
+
+  <h3>Неопределённость дороже опасности</h3>
+  <p>Роберт Сапольски показал: тяжелее всего нервной системе не короткая острая опасность, а неопределённость, которая длится. Мозгу приходится непрерывно просчитывать будущее. А если курс изменится. А если клиент уйдёт. А если партнёр передумает. Каждое «а если» — это работа, и очень дорогая.</p>
+  <p>Сюда же относится сбой, который вы наверняка за собой замечали. Днём, когда что-то ещё можно решить, мозг сообщает, что он устал. В три часа ночи он предлагает обсудить все ошибки за последние десять лет.</p>
+
+  <h3>Почему занятость растёт, а движение останавливается</h3>
+  <p>В стрессе мозг выбирает не самое важное, а самое срочное. Срочное всегда громче, важное всегда молчит. День забит до отказа, энергия уходит на тушение пожаров, а к вечеру нечего предъявить.</p>
+
+  <h2>Шесть стадий. Найдите свою</h2>
+  <p>Кризис почти никогда не развивается хаотично. Стадии отличаются по длительности, на любой можно застрять и с любой откатиться назад — но последовательность повторяется у большинства.</p>
+  <p class="small">Читая, не оценивайте себя. Смотрите на человека со стороны и ищите, где он сейчас.</p>
+
+  <div class="stages">
+    <div class="stage" style="--c:var(--s1)">
+      <div class="rail"><div class="num">1</div><i></i></div>
+      <div><h3>Шок</h3>
+        <p>«Этого не может быть». Ступор, ощущение нереальности, иногда странное спокойствие. От нескольких минут до нескольких месяцев.</p>
+        <p>Джордж Бонанно отмечает: первая реакция часто выглядит совсем не эмоционально. Это не безразличие — нервная система выигрывает время.</p>
+        <p class="marker"><span>Как узнать:</span> вы помните разговор, в котором всё рухнуло, но не помните, как доехали домой и о чём говорили вечером.</p></div>
+    </div>
+    <div class="stage" style="--c:var(--s2)">
+      <div class="rail"><div class="num">2</div><i></i></div>
+      <div><h3>Попытка вернуть как было</h3>
+        <p>Самая дорогая стадия. <b>Здесь спасают не будущее, а прошлое.</b> Ещё один рывок, ещё одна попытка, ещё один разговор — и всё встанет на место.</p>
+        <p>Канеман показал, что потеря переживается сильнее, чем радует приобретение той же величины. Поэтому мозг будет тянуть назад даже то, что возвращать уже не нужно.</p>
+        <p class="marker">Игрока команды, занявшей второе место на турнире, спрашивают: «Как ощущения, вы выиграли миллион долларов?» — «Вообще-то мы проиграли миллион долларов.»</p></div>
+    </div>
+    <div class="stage" style="--c:var(--s3)">
+      <div class="rail"><div class="num">3</div><i></i></div>
+      <div><h3>Хаотичные действия</h3>
+        <p>Кажется, что вы наконец начали действовать. На самом деле вы начали двигаться, а это не одно и то же.</p>
+        <p>Пловец в панике машет руками сильнее — но плывёт не быстрее, просто быстрее выдыхается. Игрок на серии проигрышей берёт больше турниров, поднимает лимиты, меняет стратегию каждые два дня. Со стороны — редкая мотивация. Изнутри — бегство от тревоги.</p>
+        <p class="marker"><span>Как узнать:</span> день прошёл в звонках, встречах и таблицах, а вечером нечего назвать сделанным. Это не отсутствие активности. Это отсутствие направления.</p></div>
+    </div>
+    <div class="stage" style="--c:var(--s4)">
+      <div class="rail"><div class="num">4</div><i></i></div>
+      <div><h3>Принятие новой реальности</h3>
+        <p>Слово затаскано, поэтому уточним. Принятие не значит согласиться, смириться или опустить руки. Оно значит ровно одно: <b>перестать спорить с фактом.</b></p>
+        <p>Хирург видит на снимке перелом. Он может два часа возмущаться, что этого не должно было случиться, — перелом никуда не денется. Оперировать он начнёт после того, как признает снимок.</p>
+        <p class="marker"><span>Куда уходит ресурс до этой стадии:</span> во внутреннее «этого не должно было произойти». Идёт дождь — можно быть категорически против, дождю всё равно.</p></div>
+    </div>
+    <div class="stage" style="--c:var(--s5)">
+      <div class="rail"><div class="num">5</div><i></i></div>
+      <div><h3>Перестройка мышления</h3>
+        <p>Вариантов вдруг оказывается не один. Они не появились из ниоткуда — мозг снова получил возможность исследовать, а не только защищаться.</p>
+        <p class="marker">Барбара Фредриксон: хронический страх сужает поле внимания, а при снижении угрозы мышление снова становится гибким. Поэтому новые идеи почти никогда не приходят в момент паники.</p></div>
+    </div>
+    <div class="stage" style="--c:var(--s6)">
+      <div class="rail"><div class="num">6</div><i></i></div>
+      <div><h3>Рост</h3>
+        <p>Последняя ловушка: рост представляют как эйфорию. Чаще он выглядит тихо — как спокойствие, как зрелость, как умение сказать «нет», как способность не принимать решение в панике, как отказ спасать всех вокруг.</p>
+        <p class="marker">Джаред Тендлер строил карьеру профессионального гольфиста и на важных турнирах раз за разом упирался в психологическое напряжение. Кризис привёл его в психологию, и он создал подход, изменивший работу со спортсменами и покеристами. Ставь он себе целью вернуть всё как было — этой системы не появилось бы.</p></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Отметьте свою стадию, прежде чем идти дальше.</b> Если появилось ощущение «кажется, я понимаю, где нахожусь» — основная работа этого урока уже сделана. Хаос перестаёт быть страшным, когда у него появляются границы.</div>
+
+  <h2>Практика: карта кризиса</h2>
+  <p>В кризисе кажется, что главная задача — быстрее найти решение. Иногда самое опасное решение — то, которое принято слишком рано.</p>
+  <p>Врач приёмного отделения не начинает лечить сразу. Сначала диагностика: что повреждено, что работает, где настоящая проблема. При падении продаж обычно меняют всё одновременно: новый отдел продаж, новая реклама, новая CRM, новые подрядчики. Через месяц становится только сложнее — потому что лечение началось раньше диагностики.</p>
+
+  <div class="card">
+    <div class="tiny">Два правила</div>
+    <p style="margin:12px 0 8px">Спрашивайте себя не «почему я проиграл», а <b>«что произошло»</b>. Первый вопрос ищет виноватого, второй собирает факты.</p>
+    <p style="margin:0">Разговаривайте с собой так, как говорили бы с лучшим другом. Если формулировка не годится для друга — она не годится и для вас.</p>
+  </div>
+
+  <p><b>Как делать.</b> Тридцать минут и лист бумаги. Отвечайте первым, что придёт в голову. Если ответ не идёт — пропустите и вернитесь позже. Сильные эмоции на каком-то вопросе означают, что вы попали в важное место.</p>
+  <p class="small">Работает заметно лучше вслух, в паре: один читает вопрос, другой отвечает.</p>
+
+  <div class="qs">
+    <div class="q">Что произошло?<em>Только факты, без объяснений и оценок</em></div>
+    <div class="q">Что сейчас давит сильнее всего?</div>
+    <div class="q">Какие решения приходится принимать?</div>
+    <div class="q">Какие эмоции мешают мыслить спокойно?</div>
+    <div class="q">Чего я боюсь больше всего?<em>Здесь чаще всего прячется настоящее</em></div>
+    <div class="q">Что я пытаюсь контролировать, хотя не могу?</div>
+    <div class="q">Что зависит только от меня?<em>Выпишите самое решающее, иначе утонете в операционке</em></div>
+    <div class="q">Что во мне не разрушилось, несмотря на кризис?<em>Внешнее: семья, здоровье, партнёры, друзья</em></div>
+    <div class="q">Какие мои навыки и качества останутся со мной при любом раскладе?<em>Внутреннее: из чего состоите вы сами</em></div>
+  </div>
+
+  <div class="note">Последние четыре вопроса — самые важные. Если на них не хватило времени, вернитесь отдельно, на свежую голову. Это опорные точки, к которым возвращаются, когда снова станет тяжело.</div>
+
+  <details>
+    <summary>Три ловушки, в которые вы попадёте на этой практике</summary>
+    <p><b>Вы начнёте с потерь.</b> Почти все перечисляют, что потеряли. Почти никто не начинает с того, что осталось. Если в комнате лежит миллион и сидит тигр, смотреть вы будете на тигра. Ресурсы никуда не делись — просто поле зрения занято опасностью.</p>
+    <p><b>Вы будете говорить о том, что не контролируете.</b> Поведение людей, рынок, курс, решения клиентов. Чем больше энергии уходит туда, тем меньше остаётся на то, что действительно в ваших руках.</p>
+    <p><b>Вы напишете, что просто ленивы.</b> Почти всегда неправда. Люди, называющие себя ленивыми, обычно перегружены, испуганы или пытаются удержать слишком много сразу. Кристин Нефф показала: те, кто относится к себе с пониманием в трудные периоды, быстрее восстанавливаются после ошибок.</p>
+  </details>
+
+  <details>
+    <summary>Три опоры, которые Егор рекомендует поставить сразу</summary>
+    <p><b>Бумажная тетрадь.</b> Писать от руки каждый день, желательно четыре страницы. Не заметки в телефоне.</p>
+    <p><b>Психолог раз в неделю.</b> «Мне вообще не нравится каждый раз. Но эффект сильный.»</p>
+    <p><b>Просьба о поддержке.</b> Обратиться к людям, которым раньше помогали вы сами. Большинство предпринимателей считают себя той стороной, которая помогает, и потому не проверяли, работает ли это в обратную сторону. Работает.</p>
+  </details>
+  `,
+  takeaways: [
+    'Вы не стали хуже соображать. Изменились условия, под которые была настроена ваша система.',
+    'Кризис — процесс. Он начался раньше, чем случилось событие.',
+    'Мозг экономит ресурс и первым отключает то, что в кризисе нужнее всего.',
+    'Затянувшаяся неопределённость изматывает сильнее, чем понятная опасность.',
+    'Кризис требует стать другим, а не сильнее.',
+    'Сначала диагностика, потом решения.',
+    'Разговаривайте с собой как с лучшим другом.'
+  ]
+},
+
+2: {
+  lede: 'Решения определяют, что будет с вами через год. Не мотивация, не сила характера, не позитивное мышление — решения. И принимаются они не так, как вам кажется.',
+  goals: [
+    'Узнаете, почему к вечеру качество ваших решений падает — и это не про дисциплину',
+    'Научитесь ловить тильт до того, как он начнёт управлять вашими действиями',
+    'Составите личный список решений, которые вам запрещено принимать в плохом состоянии'
+  ],
+  body: `
+  <p class="small">В прошлом уроке мы разобрали, что кризис меняет прежде всего самого человека. Сегодня переходим к тому, ради чего всё затевалось, — к решениям.</p>
+
+  <h2>Почему мозгу нельзя полностью доверять</h2>
+  <p>Знакомая формулировка: «Я же видел, что так делать не надо. Я понимал, что сейчас не время принимать такое решение. Но всё равно сделал».</p>
+  <p>Дальше человек почти всегда делает вывод в свой адрес: стал хуже думать, возраст, перегорел, потерял хватку. Проблема ищется внутри себя. И почти всегда — не там.</p>
+
+  <div class="do">
+    <div class="tiny">Вспомните перед чтением</div>
+    <p>Одно решение за последний год, которое вы хотели бы переделать. Не катастрофу — просто неоптимальный выбор. Кого-то резко уволили. Согласились на то, на что не стоило. Отказались от возможности. Начали срочно менять стратегию, хотя было рано.</p>
+    <p class="small">Держите его в голове до конца урока — в практике оно понадобится.</p>
+  </div>
+
+  <h3>Эксперимент, изменивший представление о принятии решений</h3>
+  <p>В середине прошлого века при тяжёлых формах эпилепсии рассекали мозолистое тело — мост между полушариями. Приступов становилось меньше, но полушария почти переставали обмениваться информацией. Это позволило обращаться к каждому отдельно.</p>
+  <p>Человеку показывали картинку только в правое полушарие — заснеженный двор. Просили выбрать подходящий предмет. Левая рука брала лопату. Всё логично.</p>
+  <p>А дальше спрашивали: почему ты выбрал лопату? Ответ: чтобы чистить курятник. Никакого курятника он не видел. Левое полушарие, которое отвечало на вопрос, вообще не знало про снег.</p>
+  <p><b>Вместо «я не знаю» мозг мгновенно выдал убедительное объяснение.</b></p>
+  <p>Майкл Газзанига назвал это внутренним рассказчиком. Его задача — сделать так, чтобы наша жизнь выглядела последовательной. Если мозг что-то сделал, рассказчик почти всегда найдёт красивое обоснование.</p>
+  <p>Большая часть решений рождается раньше, чем мы успеваем их осознать. Мы думаем, что руководим мозгом, — а он принял решение и теперь подсовывает аргументы.</p>
+
+  <h3>Это не поломка, а конструкция</h3>
+  <p>Человек сто тысяч лет назад слышит треск в кустах. Если он остановится и начнёт рассуждать — возможно, это ветер, надо собрать больше данных, — анализировать дальше будет некому.</p>
+  <p>Эволюция выбрала мозг, который реагирует быстрее, чем думает. Он создавался не для управления компанией и не для мира, где за день нужно принять сотню решений. У него была одна задача: не умереть.</p>
+  <p>Вокруг больше нет хищников. Есть письмо из налоговой, падение курса, разрыв контракта, уход ключевого сотрудника. Для сознания это разные события. Для мозга — одно ощущение угрозы.</p>
+
+  <blockquote>Самая дорогая ошибка — оценивать себя по решениям, которые вы приняли в момент максимального стресса.</blockquote>
+
+  <p>Правильный вопрос звучит не «что со мной не так», а <b>«что сейчас происходит с моим мозгом»</b>.</p>
+
+  <h3>Мозг не выключается — он перераспределяет</h3>
+  <p>Представьте завод: бухгалтерия, производство, развитие, служба безопасности, отдел стратегии. Все работают. И вдруг сообщение: на территорию проник вооружённый человек. Директор продолжит обсуждать стратегию на следующий год?</p>
+
+  <div class="signals">
+    <div class="sig"><b>Миндалина</b>Сигнализация в доме. Одна задача — как можно быстрее заметить опасность. Ей всё равно, физическая угроза или письмо от бухгалтера «через две недели заканчиваются деньги».</div>
+    <div class="sig"><b>Префронтальная кора</b>Генеральный директор мозга. Планирует, останавливает импульсы, считает последствия, выбирает между «хочу сейчас» и «будет лучше через полгода».</div>
+  </div>
+
+  <p>В исследованиях с МРТ людям давали задачи на внимание и рабочую память, затем искусственно создавали стресс. Активность префронтальной коры падала, а структуры быстрого обнаружения угроз включались сильнее.</p>
+  <p class="small">Рабочая память — способность удерживать информацию и одновременно с ней работать. Вы считаете финансовую модель, ведёте переговоры и держите в голове несколько условий сделки. На ней стоит всё сложное мышление.</p>
+  <p>Интеллект никуда не девается. Теряется доступ к части ресурсов.</p>
+
+  <div class="ex"><b>Экзамен.</b> Вы готовились, всё знали. Зашли в аудиторию, вытянули билет — и как будто свет выключили. А через десять минут в коридоре всё вспомнилось. Память не вернулась: мозг просто перестал считать ситуацию угрозой и открыл доступ.</div>
+
+  <blockquote>Сегодня медведи за нами не гонятся, но мозг этого не знает.</blockquote>
+
+  <p>В угрозе он перестаёт искать лучший вариант и начинает искать самый безопасный. Мозг решил, что сейчас ему нужнее не генеральный директор, а начальник службы безопасности.</p>
+
+  <h2>Усталость от принятия решений</h2>
+  <p>Утром кажется: сейчас всё разберу. К обеду тяжелее. Вечером открываешь сообщение и ловишь себя на «я ничего не хочу решать». Или решаешь за десять секунд, а утром понимаешь, что не стоило.</p>
+  <p>Устаёт не мозг. Устаёт система принятия решений. После большого количества решений качество следующих снижается — настолько плавно, что человек уверен, будто по-прежнему мыслит объективно.</p>
+  <p>Обычное утро: ответить сотрудникам, решить по закупкам, созвониться с подрядчиком, разобраться с бюджетом, поговорить с бухгалтером, закрыть вопрос клиента, подписать документы, перенести встречу, погасить конфликт, определиться с наймом. И это ещё до завтрака.</p>
+  <p>Для мозга мелких решений не бывает — каждое требует оценить варианты, спрогнозировать последствия, подавить импульс, выбрать, проверить себя, переключиться. Выбор бизнес-ланча из пяти позиций — тоже работа.</p>
+
+  <div class="card">
+    <div class="tiny">Исследование, которое всё объясняет</div>
+    <p style="margin:12px 0 0">В Израиле несколько месяцев наблюдали за судьями, решавшими вопрос об условно-досрочном освобождении. Казалось бы, решение зависит только от закона и обстоятельств дела.</p>
+    <p>В начале рабочего дня вероятность положительного решения была самой высокой. По мере накопления десятков решений она снижалась и к обеденному перерыву доходила до минимума. После обеда снова росла.</p>
+    <p style="margin:0"><b>Судьи не становились жестокими и не забывали закон.</b> Они уставали принимать решения — и мозг начинал выбирать вариант, требующий меньше усилий. В их случае это «оставить как есть, отказать».</p>
+  </div>
+
+  <p>Когда ресурса мало, мозг ищет не лучшее решение, а самое дешёвое для себя. У предпринимателя это выглядит тремя способами:</p>
+
+  <div class="strats">
+    <div class="strat" data-n="1"><b>Ничего не делать</b><span>«Решу завтра», «надо ещё подумать». Выглядит как осторожность, чаще является избеганием. Из трёх — самая безобидная: утро вечера мудренее не на пустом месте появилось.</span></div>
+    <div class="strat" data-n="2"><b>Выбрать привычное</b><span>Знакомое требует меньше энергии. Поэтому в кризис руководители сильнее цепляются за методы, которые когда-то приносили успех, даже если рынок давно другой. Это не упрямство — это экономия.</span></div>
+    <div class="strat" data-n="3"><b>Принять любое</b><span>Не лучшее, не выгодное — любое, лишь бы перестать думать. «Да делайте, как хотите». Мозгу невыносима не задача, а неопределённость, и он закрывает вопрос любой ценой.</span></div>
+  </div>
+
+  <p>Если бы всё решала сила воли, исследование судей не показало бы разницы. Отсюда вывод: важные решения не принимаются вечером после десяти часов переговоров. Так вы защищаете не время, а качество собственного мышления.</p>
+
+  <h2>Эмоции — не помеха, а часть механизма</h2>
+  <p>Кажется логичным: убрать эмоции — и решения станут идеальными. Звучит убедительно и не подтверждается.</p>
+  <p>Антонио Дамасио работал с людьми, перенёсшими травмы мозга. Часть пациентов с повреждением зон, отвечающих за эмоции, полностью сохраняла интеллект: прекрасно рассуждали, отлично проходили тесты. И при этом их жизнь разваливалась, потому что они переставали принимать решения.</p>
+
+  <div class="ex">Врач спрашивает: вам удобнее прийти во вторник или в среду? Пациент рассуждает двадцать минут. Во вторник меньше пробок, но в среду обещают хорошую погоду. Давайте ещё подумаем.</div>
+
+  <p>Логика сохранена, решение принять невозможно. <b>Эмоции не мешают принимать решения — они часть самого механизма.</b> Не противоположность логики, а информация, которую логика использует. Если бы они мешали, эволюция избавилась бы от них давно.</p>
+
+  <h3>Эмоция — это сообщение</h3>
+  <div class="signals">
+    <div class="sig"><b>Страх</b>Здесь может быть опасность</div>
+    <div class="sig"><b>Злость</b>Ваши границы нарушают, вы хотите, чтобы это прекратилось</div>
+    <div class="sig"><b>Грусть</b>Вы что-то потеряли</div>
+    <div class="sig"><b>Интерес</b>Здесь может быть возможность</div>
+  </div>
+  <p>Это лампочка на приборной панели. Загорелось давление масла — проблема не в лампочке. Её можно заклеить изолентой, но двигатель здоровее не станет.</p>
+  <p>Приятные эмоции сделаны приятными, чтобы вам хотелось повторить. Неприятные сделаны неприятными специально — чтобы вы обратили внимание. И те и другие на вашей стороне.</p>
+  <p>Поэтому «я не должен злиться», «я не должен тревожиться» — то же самое, что ругать пожарную сигнализацию за громкий писк.</p>
+
+  <div class="card">
+    <div class="tiny">Где проходит граница</div>
+    <p style="margin:12px 0 0">Эмоция возникает автоматически. Вы не выбираете испугаться — так же, как не выбираете почувствовать боль от горячей плиты. Разозлились — признайте: да, я злюсь. Вы не становитесь плохим оттого, что злитесь.</p>
+    <p style="margin:0">А вот что делать дальше — уже выбор. <b>Опытный руководитель отличается от неопытного не отсутствием эмоций, а тем, что не отдаёт им руль.</b></p>
+  </div>
+
+  <h2>Тильт</h2>
+  <p>Слово пришло из покера. Многие думают, что тильт — это сильная злость. Нет.</p>
+  <p><b>Тильт начинается тогда, когда эмоциональная нагрузка становится настолько высокой, что меняет качество решений.</b> Нагрузка не обязательно негативная: кураж — тот же тильт со знаком плюс.</p>
+  <p>Попасть в него можно двумя путями. Либо за короткое время накапливается слишком много переживаний и нервная система не успевает восстанавливаться. Либо событие было небольшим, но внутри головы вы раскрутили его до конца света.</p>
+
+  <div class="ex"><b>Стакан воды.</b> Толкните — вода плещется. И даже когда толчок закончился, она ещё какое-то время качается. Событие закончилось, а нервная система продолжает раскачиваться.</div>
+
+  <div class="ex"><b>Колея.</b> Машина едет вперёд, но руль тянет в сторону. Чтобы двигаться туда, куда вы хотите, приходится постоянно прикладывать усилие.</div>
+
+  <h3>Что происходит между «расстроился» и «принял плохое решение»</h3>
+  <div class="chain">
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Событие</b><span>Крупный клиент отказался продлевать контракт</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Оценка</b><span>Мозг считывает происходящее как угрозу</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Эмоция</b><span>Страх, злость, ощущение потери контроля</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Быстрые мысли</b><span>«Всё разваливается», «я не справился». Настолько быстрые, что вы их не замечаете — и они разгоняют эмоцию ещё сильнее</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Импульс</b><span>Срочно что-то изменить. Срочно вернуть контроль</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Решение</b><span>Принимается не чтобы решить проблему, а чтобы уменьшить внутреннее напряжение</span></div></div>
+  </div>
+
+  <blockquote>В тильте цель мозга меняется. Он больше не ищет лучшее решение — он ищет то, которое быстрее принесёт облегчение.</blockquote>
+
+  <div class="card">
+    <div class="tiny">Почему на это попадаются умные люди</div>
+    <p style="margin:12px 0 0">На этом механизме построены схемы телефонных мошенников. Они не убеждают логикой — они создают состояние. На ваше имя оформляют кредит. У вас две минуты, потом будет поздно.</p>
+    <p style="margin:0">Человек перестаёт анализировать, не кладёт трубку, не перезванивает в банк сам. Внимание сужается до одной задачи. <b>Мошенники не побеждают интеллект — они временно отключают возможность им пользоваться.</b></p>
+  </div>
+
+  <h3>Тильт не всегда выглядит как агрессия</h3>
+  <p>Есть обратная форма: человек перестаёт принимать решения вообще. Смотрит в экран, переносит важный разговор, в пятый раз перечитывает документ, собирает информацию и ждёт, что станет понятнее.</p>
+  <p>Со стороны это похоже на осторожность — и потому особенно коварно.</p>
+  <p class="small">Сам тильт — состояние короткое. Но если находиться в нём постоянно, он перетекает в выгорание, апатию, хроническую тревожность. Это уже не тильт, а его последствия.</p>
+
+  <h2>Практика: три зоны</h2>
+  <p>Управление любым состоянием начинается с умения замечать момент, где вы перестаёте управлять собой и начинаете просто реагировать.</p>
+
+  <h3>Шаг 1. Карта плохих решений</h3>
+  <p>Возьмите решение, которое вспомнили в начале урока, и разберите по пунктам:</p>
+  <div class="qs">
+    <div class="q">Что произошло</div>
+    <div class="q">Что я чувствовал</div>
+    <div class="q">Что я думал</div>
+    <div class="q">Какое решение принял</div>
+    <div class="q">Что произошло потом</div>
+  </div>
+  <div class="note"><b>Констатируйте, а не оценивайте.</b> Как хирург, записывающий случай в карточку. Мы не делим решения на хорошие и плохие. Ругать себя все умеют и без этого упражнения.</div>
+
+  <h3>Шаг 2. Ваши индикаторы тильта</h3>
+  <p>У каждого он начинается по-своему. У кого-то тело замечает раньше головы. Запишите: <b>как я понимаю, что начинаю терять объективность.</b></p>
+  <p class="small">Подсказка, чтобы сдвинуться: желание срочно что-то сделать; постоянно проверяю сообщения; не могу переключиться с одной проблемы; прокручиваю в голове один и тот же разговор; хочу доказать правоту; спорю непонятно зачем; решаю быстрее обычного; наоборот, впадаю в ступор; плохо сплю; головные боли; нет энергии; полдня залипаю в телефон.</p>
+
+  <details>
+    <summary>Что называли участники</summary>
+    <p>Прокрастинация и отвращение к самому факту выбора. «Отстаньте от меня все». Раскручивание последствий до катастрофических сценариев — и обратная форма: «да ладно, всё будет нормально», то есть то же избегание. Резкие категоричные суждения о людях. Пик в агрессию или провал в апатию. Мигрени. Сон по пятнадцать часов. Желание избежать любого контакта, физическое раздражение от вопросов, следом стыд: «я не вывожу».</p>
+    <p>Отдельный случай — когда самоценность привязана к результату. Тогда в тильте человек лихорадочно собирает факты и мнения в подтверждение своей правоты.</p>
+  </details>
+
+  <h3>Шаг 3. Три зоны</h3>
+  <div class="zones">
+    <div class="zone" style="--c:var(--green)">
+      <div class="zone-h"><i></i><b>Зелёная</b><em>полный доступ</em></div>
+      <div class="zone-b"><p>Спокойное состояние, есть энергия, мышление работает целиком. Можно принимать любые решения.</p>
+      <p class="small" style="margin:8px 0 0">Заполнять не обязательно. Когда вы понимаете, что находитесь в ней, — берите задачи из жёлтой и красной и разбирайте.</p></div>
+    </div>
+    <div class="zone" style="--c:var(--yellow)">
+      <div class="zone-h"><i></i><b>Жёлтая</b><em>контроль сохраняется</em></div>
+      <div class="zone-b"><p>Эмоции есть, напряжение есть, но вы в адеквате. Сюда идёт всё сомнительное — то, что, может быть, и можно, а может быть, и нет.</p></div>
+    </div>
+    <div class="zone" style="--c:var(--red)">
+      <div class="zone-h"><i></i><b>Красная</b><em>заполнять в первую очередь</em></div>
+      <div class="zone-b"><p><b>Список решений, которые вам категорически запрещено принимать в этом состоянии.</b></p>
+      <ul>
+        <li>увольнения и найм</li>
+        <li>крупные инвестиции и траты выше вашего порога</li>
+        <li>резкая смена стратегии</li>
+        <li>разрывы отношений — рабочих и личных</li>
+        <li>публичные заявления, которые не откатить без потерь</li>
+        <li>скидки и уступки по условиям</li>
+        <li>физически рискованные вещи</li>
+        <li>всё, что имеет признак окончательного</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="note"><b>Почему это работает.</b> У пилотов есть правило: если прибор показывает отказ двигателя, сначала выполняется процедура, и только потом человек начинает думать. Потому что в панике люди ошибаются. Вам нужен не список действий, а список запретов. Это уже не психология, а управление рисками.</div>
+
+  <details>
+    <summary>Стоит ли вносить в красную зону хорошее состояние</summary>
+    <p>Да. Влюблённость, кураж, подъём — в этом состоянии легко проинвестировать куда-нибудь, потому что представления о будущем неадекватно радужные. Но восемьдесят процентов случаев всё-таки на негативной стороне, начинайте с неё.</p>
+    <p>Как проверить, зелёная у вас зона или положительный тильт: вернитесь к первому шагу и вспомните решения, которые заруинились именно на подъёме. Разберите их так же — и поищите индикаторы уже этого состояния.</p>
+  </details>
+
+  <details>
+    <summary>Забота о себе завтрашнем</summary>
+    <p>Приём от Егора. Если вечером приготовить одежду на завтра, утром не придётся тратить на это решение — о вас уже позаботились. И позаботился другой человек, не тот, кто проснулся.</p>
+    <p>То же самое с едой, встречами, планами. Понимаете, что завтрашняя встреча не принесёт ничего, кроме раздражения? Сегодняшний вы может её отменить и не портить жизнь завтрашнему.</p>
+  </details>
+  `,
+  takeaways: [
+    'Мозг сначала реагирует, потом объясняет. Убедительность объяснения ничего не доказывает.',
+    'Правильный вопрос не «что со мной не так», а «что сейчас происходит с моим мозгом».',
+    'Уставший мозг ищет не лучшее решение, а самое дешёвое для себя.',
+    'Эмоции — не помеха логике, а информация для неё.',
+    'В тильте решение принимается не чтобы решить проблему, а чтобы перестать чувствовать.',
+    'Тильт может выглядеть и как бездействие. Оно маскируется под осторожность.',
+    'Знать не равно применять.'
+  ]
+},
+
+3: {
+  lede: 'Мы живём не в реальности, а в модели реальности, которую мозг пересобирает каждую секунду. В кризисе точность этой модели падает — и решения принимаются по искажённой карте.',
+  goals: [
+    'Научитесь отличать факт от истории, которую дорисовал ваш мозг',
+    'Узнаете семь искажений, которые дороже всего обходятся предпринимателям',
+    'Получите протокол проверки реальности — пошаговый разбор любого решения'
+  ],
+  body: `
+  <p class="small">Прошлый урок был о том, что мозг оказался в условиях, к которым плохо приспособлен. Сегодня — на уровень глубже: почему абсолютно разумный человек может быть на сто процентов уверен в том, чего не существует.</p>
+
+  <p>Сразу оговорка, иначе урок прочитается неправильно. Он <b>не про то, что своему мозгу нельзя доверять.</b> Он про то, чтобы узнать мозг настолько хорошо, чтобы доверять себе больше.</p>
+
+  <p>Проблема не в том, что мозг ошибается — он обязан ошибаться, иначе не смог бы работать. Проблема начинается там, где мы не знаем, <i>как именно</i> он ошибается.</p>
+
+  <p>Пилот, садясь за штурвал, не считает себя плохим пилотом из-за того, что пользуется чек-листом. Он знает: человек пропускает детали, особенно уставший и под давлением. Сегодня мы начнём собирать такой чек-лист для мышления.</p>
+
+  <h2>Две реальности</h2>
+
+  <p>На улице идёт дождь. Это объективная реальность — он существует независимо от того, что мы о нём думаем.</p>
+  <p>Первый человек: какой ужас, день испорчен. Второй улыбается: наконец-то прохладнее. Третий радуется, потому что он фермер и это урожай. Дождь один, реальности разные.</p>
+
+  <p><b>Объективная реальность — то, что произошло. Субъективная — смысл, который мозг придал произошедшему.</b></p>
+
+  <div class="ex"><b>Ближе к делу.</b> Продажи снизились на 15%. Это факт, он в отчёте. Дальше: «интересно, надо понять, что изменилось» — «ой, всё началось» — «рынок умер» — «наверное, сезонность» — «зато пришли два перспективных клиента». Цифра одна. Но решения дальше принимаются не от цифры, а от истории, которую мозг для неё придумал.</div>
+
+  <h3>Почему объективно воспринимать мир невозможно</h3>
+  <p>И даже опасно. Представьте, что каждое утро вы заново анализируете: перед вами дверь, на ручку можно нажать вниз, кружка нужна для чая, красный сигнал означает «стой». Каждое лицо, каждая улыбка, каждая интонация требуют отдельного разбора. Мозг перегрузится за минуты.</p>
+  <p>Поэтому природа научила его строить <b>модель мира — не копию</b>. Достаточно точную, чтобы жить, и достаточно быструю, чтобы успевать решать.</p>
+  <p>В большинстве случаев модель очень точная. Но точность падает — в стрессе, в кризисе, когда информации мало, а цена ошибки высока. И тогда мозг начинает достраивать недостающее сам. Быстро и настолько убедительно, что это ощущается как «я точно знаю».</p>
+
+  <h2>Как мозг достраивает</h2>
+
+  <p>Это не метафора. Он делает это буквально.</p>
+
+  <p>У каждого из нас в каждом глазу есть <b>слепое пятно</b> — участок сетчатки без светочувствительных клеток. Изображение туда попадает, но увидеть его физически невозможно. Дырку никто никогда не замечает: мозг берёт информацию вокруг и дорисовывает недостающий кусок.</p>
+
+  <p>Дальше — глаза постоянно скачут, это называется саккадами. Пока вы читаете эту строку, взгляд уже десятки раз перепрыгнул. Если бы мозг показывал сырую картинку, мир бы дёргался. Он берёт фрагменты, склеивает и создаёт ощущение непрерывности.</p>
+
+  <p><b>Даже зрение — уже интерпретация.</b> Мы видим не мир, а версию, которую собрал мозг.</p>
+
+  <h3>С людьми и событиями — то же самое</h3>
+
+  <div class="ex"><b>Клиент не ответил.</b> Вы отправили коммерческое предложение. Обычно он отвечает за час, но прошёл день. Объективно случилось ровно одно: клиент пока не ответил. Через несколько секунд внутри головы уже готов фильм — не понравилось, нашли дешевле, ушли к конкурентам. Новой информации не появилось ни на грамм.</div>
+
+  <div class="ex"><b>«Зайди ко мне, пожалуйста».</b> Четыре слова, одна запятая — здесь объективная реальность заканчивается. Один спокойно заходит. Второй десять минут мысленно увольняется. Третий вспоминает все ошибки за месяц. Четвёртый начинает оправдываться ещё до разговора. Сообщение было одинаковым.</div>
+
+  <p>Мозг делает это не чтобы обмануть, а чтобы защитить. <b>Неизвестность для него опаснее определённости.</b> Древний человек, услышав шорох в кустах, мог решить, что это ветер. Ошибся и убежал зря — неприятно. Ошибся и остался — этот день можно не пережить.</p>
+
+  <p>Эволюция научила перестраховываться: лучше десять раз увидеть опасность там, где её нет. Сегодня шорох в кустах — это непрочитанное сообщение, падение продаж на 5%, молчание партнёра, комментарий клиента.</p>
+
+  <p>Для выживания механизм великолепен. Для бизнеса — далеко не всегда, потому что предприниматель постоянно работает в неопределённости. Если каждая неопределённость автоматически превращается в угрозу, человек начинает защищаться там, где стоило исследовать. Не убежать от кустов, а заглянуть в них.</p>
+
+  <blockquote>Кризис опасен не только тем, что меняется рынок. Одновременно меняется способ, которым вы этот рынок воспринимаете.</blockquote>
+
+  <h2>Воображение мозг принимает почти за реальность</h2>
+
+  <div class="do">
+    <div class="tiny">Проверьте на себе · 30 секунд</div>
+    <p>Перед вами лежит крупный ярко-жёлтый лимон. Вы берёте его в руки, подносите к лицу — плотный терпкий запах цедры. Берёте нож и разрезаете пополам. Запах становится резче, кислее, на лицо попадают мелкие брызги. Вы берёте половинку, подносите ко рту и сильно откусываете.</p>
+    <p class="small">Если выделилась слюна или вы поморщились — обратите внимание: лимона не было. Вы его не видели и не пробовали. Организм всё равно отреагировал.</p>
+  </div>
+
+  <p>На этом же свойстве работает мысленная тренировка. Лыжник перед стартом прокручивает трассу в голове десятки раз — каждый поворот, каждый толчок палками. При таком прохождении активируются многие из тех же нейронных сетей, что и при настоящем движении. Так готовятся пилоты, хирурги, шахматисты, профессиональные игроки в покер.</p>
+
+  <p>Именно эта способность делает предпринимателя предпринимателем. Стратегия, новый продукт, просчёт вариантов — всё оттуда. Без воображения невозможно создать ничего нового.</p>
+
+  <h3>Обратная сторона</h3>
+
+  <div class="ex">Вечер. Предприниматель открывает банковский счёт — денег меньше, чем хотелось бы. Закрывает, ложится спать. А если следующий месяц будет хуже? А если уйдут два крупных клиента? А если не выплатить зарплаты? А если придётся закрыть компанию?<br><br>Не произошло ничего. Но сердце бьётся быстрее, мышцы напряглись, дыхание стало поверхностным.</div>
+
+  <p>Мозг плохо различает реальную угрозу и ярко представленную. Если прогноз достаточно убедителен, нервная система запускает реакцию, будто опасность уже рядом.</p>
+
+  <p>Два предпринимателя в одинаковой ситуации: продажи упали на 10%. Первый думает «надо разобраться» и тратит вечер на данные. Второй за тот же вечер мысленно проживает полгода — увольнения, продажу квартиры, закрытие компании, разговор с семьёй, переезд, банкротство. Он ещё ничего не сделал, но нервная система уже прожила катастрофу.</p>
+
+  <p>И самое неприятное не тревога. После такого фильма <b>мозг начинает принимать решения так, будто это уже произошло.</b> Отсюда резкие сокращения и заморозки — не потому, что этого требует реальность, а потому, что несколько дней вы живёте внутри тревожного будущего.</p>
+
+  <div class="card">
+    <div class="tiny">Где проходит граница</div>
+    <p style="margin:12px 0 8px">«Что будет, если рынок снизится ещё на 20%» — это исследование, здесь есть куда копать.</p>
+    <p style="margin:0 0 12px">«Рынок обязательно снизится ещё на 20%» — это убеждение, поданное как факт.</p>
+    <p style="margin:0"><b>Информации в обеих фразах поровну. Разное только отношение к собственной мысли.</b></p>
+  </div>
+
+  <p>Ловите себя на словах «наверное», «скорее всего», «я уверен, что», «они точно думают» — и спрашивайте: я сейчас вспоминаю факт или смотрю фильм, который снял мой мозг? Фильм не обязательно плохой, мозг часто угадывает. Но сначала нужно понять, что перед вами прогноз.</p>
+
+  <h2>Память тоже не архив</h2>
+
+  <p>Кажется, что уж прошлое-то остаётся неизменным: событие произошло, мозг записал, через год открыли и посмотрели. На самом деле память — <b>реконструкция</b>.</p>
+
+  <p>Каждый раз при воспоминании мозг не достаёт готовую запись. Он заново собирает событие из фактов, эмоций, из того, что произошло позже, из того, что вы услышали от других, из вашего сегодняшнего состояния. И только потом сохраняет обратно.</p>
+
+  <p>Как если бы вы каждый раз при открытии фотографии чуть-чуть меняли её: добавили яркости, убрали деталь, сдвинули цвет — и положили обратно. Через десять лет это уже другая фотография.</p>
+
+  <p>Элизабет Лофтус десятилетиями изучала память и показала: человеку достаточно несколько раз услышать определённую версию событий, чтобы через время он начал искренне считать её собственным воспоминанием. Поэтому показания очевидцев не всегда надёжны — люди бывают абсолютно честными и при этом ошибаются.</p>
+
+  <div class="ex"><b>Эффект «я так и знал».</b> Запустили продукт, он провалился. Через полгода: «честно говоря, я с самого начала чувствовал, что идея плохая». Иногда правда. Чаще мозг уже знает результат и подгоняет прошлое, чтобы оно выглядело логичным. В психологии это называется ошибкой ретроспективы.</div>
+
+  <div class="ex"><b>Уволенный сотрудник.</b> Через несколько дней после увольнения: «да он никогда толком не работал». Откройте переписку трёхмесячной давности — там «отличная работа», «спасибо», «ты очень помог». Прошлое не изменилось. Изменилось настоящее, и мозг перестроил воспоминание, чтобы не было противоречия.</div>
+
+  <div class="note"><b>Вот зачем нужен дневник решений.</b> В кризисе человек чаще обращается к памяти: а как было раньше, а когда всё начало портиться. И память услужливо переписывает: кажется, что проблемы были всегда, сотрудники всегда работали плохо, компания давно идёт вниз. Откроете цифры и переписки — картина окажется другой. Опираться нужно не только на память, но и на записи.</div>
+
+  <h2>Почему кризис усиливает ошибки мышления</h2>
+
+  <p>Соберём всё вместе. Мозг строит модель реальности. Достраивает недостающее. Плохо переносит неопределённость. Так ярко представляет будущее, что организм реагирует как на случившееся. И даже память постоянно меняется.</p>
+
+  <p>Что с этим делает кризис? Всё перечисленное усиливается — потому что мозг начинает экономить.</p>
+
+  <p>Он занимает около 2% массы тела и расходует примерно 20% всей энергии организма. Компания, внезапно потерявшая половину бюджета, начинает сокращать расходы. Мозг поступает так же: <b>меньше анализировать, больше использовать готовые шаблоны.</b></p>
+
+  <p>Само по себе это нормально — не нужно заново анализировать каждый перекрёсток по дороге домой. Проблема начинается, когда шаблон применяется там, где нужна гибкость.</p>
+
+  <div class="ex"><b>Шахматист.</b> В спокойном состоянии просчитывает пять-шесть вариантов развития партии. Поставьте таймер на пять секунд — и он перестанет анализировать, выберет первый знакомый ход. Не лучший. Знакомый.</div>
+
+  <p>Эти быстрые сокращения психологи называют когнитивными искажениями. Название звучит так, будто речь о чём-то необычном, но это самые обычные привычки мышления, и они есть у всех. Вопрос только в том, насколько сильно они влияют на решения.</p>
+
+  <h2>Семь искажений</h2>
+  <p class="small">Их гораздо больше. Эти семь чаще всего обходятся предпринимателям дороже всего. У каждого — вопрос, которым его можно поймать.</p>
+
+  <div class="strats">
+    <div class="strat" data-n="1"><b>Катастрофизация</b>
+      <span>Мозг считает самый плохой вариант самым вероятным. Продажи упали — уйдут клиенты — кончатся деньги — придётся увольнять — закрывать компанию. Каждый следующий шаг менее вероятен, но цепочка ощущается неизбежной. Маркер: в голове появляются слова «всё», «конец», «мы не выберемся», «ничего не поможет».</span>
+      <span class="chk">Это самый вероятный сценарий — или самый страшный?</span></div>
+
+    <div class="strat" data-n="2"><b>Эмоциональное мышление</b>
+      <span>«Если я это чувствую, значит это правда». Вы заходите вечером в тёмную квартиру, в коридоре что-то стоит, вы вздрагиваете. Включаете свет — обычный стул с наброшенными вещами. Испуг был абсолютно настоящим. Опасность — нет. Эмоция говорит «обрати внимание», но никогда не говорит «это объективная реальность».</span>
+      <span class="chk">Мне тревожно — или ситуация действительно опасна?</span></div>
+
+    <div class="strat" data-n="3"><b>Подтверждение своей правоты</b>
+      <span>Предприниматель решил, что реклама перестала работать. Аналитику не открывал, периоды не сравнивал, с маркетологом не говорил. Дальше мозг ищет ответ не на вопрос «правда ли это», а на вопрос «как доказать, что я прав». Неудачная кампания — вот, я же говорил. Знакомый пожаловался — ещё подтверждение. А компания, у которой реклама отлично работает, проходит мимо: это не про меня.</span>
+      <span class="chk">Какие факты могли бы доказать, что я ошибаюсь? Не можете назвать ни одного — вы уже не исследуете, а защищаете гипотезу.</span></div>
+
+    <div class="strat" data-n="4"><b>Невозвратные затраты</b>
+      <span>Два года разработки, миллионы вложений, команда без выходных — продукт вышел, спроса нет. Логика требует одного вопроса. Мозг говорит другое: столько вложили, сейчас нельзя останавливаться, надо ещё немного, жалко бросать. Мы начинаем защищать не будущее, а прошлое. Так продолжают финансировать мёртвое направление, держат сотрудника «мы же столько лет вместе», работают с убыточным клиентом.</span>
+      <span class="chk">Если бы этого проекта сегодня не существовало — зная то, что я знаю сейчас, начал бы я его заново?</span></div>
+
+    <div class="strat" data-n="5"><b>Чёрно-белое мышление</b>
+      <span>Или идеально, или полный провал. Планировали заработать десять миллионов, заработали семь — «не получилось». Всё, что между полюсами, мозг перестаёт замечать. В кризисе усиливается: продажи упали — компания умирает; сотрудник ошибся — он плохой; я устал — я больше не справляюсь. Теннисист, проигравший второй сет и сказавший себе «всё, я проиграл», резко теряет шансы: он перестал видеть матч и увидел один отрезок.</span>
+      <span class="chk">Какие варианты существуют между полным успехом и полным провалом?</span></div>
+
+    <div class="strat" data-n="6"><b>Иллюзия контроля</b>
+      <span>Большинство людей в сложной ситуации говорят «ну что поделать». Предприниматель говорит «сейчас что-нибудь придумаем» — благодаря этому и появляются компании. Обратная сторона: попытка контролировать неконтролируемое. Капитан может выбрать маршрут, следить за двигателем, обучать команду — но приказать шторму закончиться не может. А злиться на себя за ветер — может. «Я должен был предусмотреть», хотя идеального решения могло не существовать. Мозг легче переносит чувство вины, чем чувство бессилия.</span>
+      <span class="chk">Вам дали четыре дополнительных часа энергии — не времени, энергии. На что бы вы их потратили? Если на переживания — энергия уходит впустую.</span></div>
+
+    <div class="strat" data-n="7"><b>Ошибка доступности</b>
+      <span>Купили красную машину — и красные машины повсюду. Их не стало больше, изменилось то, на что смотрит мозг. В кризис: заголовок про закрывшуюся компанию, знакомый рассказал, что у них плохо, ещё один — и через неделю кажется, что закрываются все. Хотя огромное количество компаний спокойно работает, а часть растёт. Мы оцениваем вероятность не по статистике, а по тому, насколько легко вспоминается похожий пример. После авиакатастрофы люди боятся летать не потому, что самолёты стали опаснее, — просто несколько дней она была во всех новостях.</span>
+      <span class="chk">Это рынок — или три истории, которые мне попались?</span></div>
+  </div>
+
+  <div class="note">
+    <b>Про новости.</b> Когда лента в телеграме, ВК и инстаграме состоит из тревожных заголовков, фоновая тревога становится постоянной. Рабочее решение: выбрать один-два источника, которым доверяете, и читать их в заранее определённое время. Не весь день и не отовсюду.
+  </div>
+
+  <h3>Искажения не приходят по одному</h3>
+
+  <p>Они собираются в цепочку. Продажи снизились на 15%:</p>
+
+  <div class="chain">
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Мозг достраивает картину</b><span>«Наверное, рынок умер»</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Катастрофизация</b><span>«Если так продолжится, придётся закрываться»</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Эмоциональное мышление</b><span>«Мне страшно, значит ситуация действительно ужасная»</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Подтверждение правоты</b><span>Замечаются только плохие новости, хорошие сигналы игнорируются</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Ошибка доступности</b><span>Каждый пост про закрытие бизнеса — ещё одно доказательство</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Иллюзия контроля</b><span>«Это моя вина, я не предусмотрел»</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Решение</b><span>Уволить половину команды, остановить маркетинг, отказаться от продукта — не потому, что этого требовали цифры</span></div></div>
+  </div>
+
+  <p>Решение принято не в начале цепочки, а в самом её конце — когда картина уже искажена.</p>
+
+  <p>Есть расхожая фраза: решения надо принимать головой, а не эмоциями. Она бесполезна, потому что мы всегда принимаем решения и головой, и эмоциями. <b>Вопрос не в том, есть ли эмоции. Вопрос в том, заметили ли вы момент, когда факты подменились интерпретациями.</b></p>
+
+  <h2>Три круга</h2>
+  <p>Модель, которая помогает разложить любую сложную ситуацию:</p>
+
+  <div class="zones">
+    <div class="zone" style="--c:var(--green)">
+      <div class="zone-h"><i></i><b>Полностью контролирую</b><em>сюда внимание</em></div>
+      <div class="zone-b"><p>Как я разговариваю с командой. Какие решения принимаю. Как распределяю бюджет. Как готовлюсь к переговорам. Как отдыхаю.</p></div>
+    </div>
+    <div class="zone" style="--c:var(--yellow)">
+      <div class="zone-h"><i></i><b>Могу влиять</b><em>сюда усилия</em></div>
+      <div class="zone-b"><p>Переговоры с клиентом. Заставить купить я не могу — но могу лучше подготовиться, точнее задать вопросы, яснее показать решение.</p></div>
+    </div>
+    <div class="zone" style="--c:var(--red)">
+      <div class="zone-h"><i></i><b>Не зависит от меня</b><em>сюда уходит ресурс</em></div>
+      <div class="zone-b"><p>Курс валют, погода, действия конкурентов, политика, поведение рынка.</p>
+      <p class="small" style="margin:8px 0 0">В стрессе человек тратит огромное количество энергии именно здесь. На первые два круга её остаётся меньше.</p></div>
+    </div>
+  </div>
+
+  <h2>Практика: протокол проверки реальности</h2>
+
+  <p>Задача не в том, чтобы стать человеком, который постоянно сомневается — это так же вредно, как верить любой своей мысли. Задача — <b>уметь вовремя проверить себя, когда цена ошибки высока.</b></p>
+
+  <p>Этим инструментом пользуются психотерапевты, пилоты, спортсмены высокого уровня и руководители крупных компаний. Не потому, что чаще ошибаются, — потому что знают: чем выше цена решения, тем важнее сначала проверить карту, а потом ехать.</p>
+
+  <p><b>Как делать.</b> Лист бумаги. Возьмите ситуацию, которая вызывает сильные эмоции, и сформулируйте одну мысль, которая занимает голову. Конкретную: не «когда мы все умрём», а «мне нужно взять кредит на поддержание продаж».</p>
+
+  <div class="stages">
+    <div class="stage" style="--c:var(--s1)">
+      <div class="rail"><div class="num">1</div><i></i></div>
+      <div><h3>Отделить факты</h3>
+        <p>Что я знаю наверняка — не мнение, не ощущение, не прогноз?</p>
+        <p>Какие из этих фактов я могу проверить?</p>
+        <p>Что я видел своими глазами, а что услышал от других людей?</p>
+        <p>Какие данные у меня есть? Каких данных нет вообще?</p>
+        <p class="marker"><span>Зачем:</span> здесь чаще всего выясняется, что решение собираются принимать при нехватке информации. «Клиент недоволен» со слов менеджера — это ещё не то, что клиент недоволен.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s2)">
+      <div class="rail"><div class="num">2</div><i></i></div>
+      <div><h3>Найти, что дорисовал мозг</h3>
+        <p>Какие выводы я сделал автоматически?</p>
+        <p>Что я сейчас предполагаю?</p>
+        <p>Какие есть другие возможные объяснения? Представьте, что вы следователь: версий должно быть минимум три.</p>
+        <p>Не перепутал ли я вероятность с уверенностью?</p>
+        <p class="marker">Ваша версия происходящего — гипотеза. Так к ней и относитесь.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s3)">
+      <div class="rail"><div class="num">3</div><i></i></div>
+      <div><h3>Проверить состояние</h3>
+        <p>Что я чувствую, когда думаю об этом? Тревога, злость, бессилие, вина — а может быть, азарт и уверенность. Отмечайте и то и другое.</p>
+        <p>Где это в теле? Ком в груди, зажатость в плечах, напряжённая челюсть, участившийся пульс. Если ничего не чувствуете — это нормально, навык нарабатывается.</p>
+        <p>Если бы я был абсолютно спокоен — подумал бы так же? Если бы это спросил друг, что бы я ему ответил?</p>
+        <p class="marker"><span>И четыре коротких:</span> нормально ли я спал? давно ли отдыхал? не голоден ли? не приболел? <b>Если хоть один ответ проблемный — решение сегодня не принимается.</b> Уставший мозг чаще хватается за быстрые шаблоны.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s4)">
+      <div class="rail"><div class="num">4</div><i></i></div>
+      <div><h3>Пройтись по списку искажений</h3>
+        <p>Не принимаю ли я самый страшный сценарий за самый вероятный?</p>
+        <p>Не принимаю ли свои чувства за факты?</p>
+        <p>Не ищу ли только подтверждение своей точки зрения?</p>
+        <p>Не держусь ли за идею потому, что уже много вложил?</p>
+        <p>Не мыслю ли крайностями?</p>
+        <p>Не трачу ли силы на то, что невозможно контролировать?</p>
+        <p class="marker">Часть вопросов к конкретной ситуации не подойдёт — это нормально, список широкий намеренно.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s5)">
+      <div class="rail"><div class="num">5</div><i></i></div>
+      <div><h3>Вернуться в реальность</h3>
+        <p>Какое объяснение сейчас кажется самым вероятным? Не самым страшным и не самым приятным.</p>
+        <p>Какой информации мне не хватает? Какие действия помогут её получить?</p>
+        <p>Какое решение я принял бы, если бы сегодня был мой лучший день?</p>
+        <p><b>Что я могу сделать в ближайшие сутки, чтобы получить больше реальности и меньше предположений?</b></p>
+        <p class="marker">Последний вопрос — главный. Не решить всю проблему и не спасти компанию, а получить информацию. Хорошие решения начинаются не с правильных ответов, а с правильных вопросов.</p></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Работает заметно лучше письменно и вдвоём.</b> Про себя мы отвечаем автоматизмами и не замечаем, как вместо фактов излагаем суждения. Наблюдатель со стороны ловит это мгновенно. Вслух врать сложнее, письменно — ещё сложнее.
+  </div>
+
+  <details>
+    <summary>Разбор на живом примере</summary>
+    <p><b>Мысль:</b> «Мне нужно взять кредит на поддержание продаж».</p>
+    <p><b>Факты:</b> два прошлых кредита были взяты необдуманно, под новые товары без подтверждения спроса, и деньги потеряны. Товары, под которые нужен кредит сейчас, всегда продавались хорошо — это видно в графиках и подтверждается сотрудниками и клиентами.</p>
+    <p><b>Чего нет:</b> данных о будущем. Никто не знает, что будет с каналом продаж через полгода.</p>
+    <p><b>Автоматический вывод:</b> на складе не хватает остатков → значит, нужен кредит. Между этими двумя вещами нет следствия. Можно попросить отсрочку у поставщика. Можно посчитать, сколько именно не хватает, и взять кредит на разницу.</p>
+    <p><b>Что дало:</b> вместо одного решения появилось три варианта и понимание, что именно нужно посчитать до того, как что-то подписывать.</p>
+  </details>
+  `,
+  takeaways: [
+    'Объективная реальность — то, что произошло. Всё остальное — смысл, который придал ей мозг.',
+    'Мозг достраивает недостающее: в зрении, в отношениях, в прогнозах, в памяти.',
+    'Ярко представленная угроза запускает ту же реакцию, что и настоящая.',
+    'Память не архив, а реконструкция. Поэтому нужны записи, а не воспоминания.',
+    'В кризисе мозг экономит и переходит на шаблоны — искажения усиливаются.',
+    'Искажения приходят цепочкой, и решение принимается в её конце.',
+    'Задача не сомневаться во всём, а проверять себя там, где цена ошибки высока.'
+  ]
+},
+
+4: {
+  lede: 'Между пониманием и действием стоит ещё одно звено — ваше состояние. Поэтому можно прекрасно знать, как правильно, и всё равно сделать не то.',
+  goals: [
+    'Научитесь ловить момент, когда эмоция появилась, а действие ещё не стало автоматическим',
+    'Получите физический стоп — способ прервать автоматизм, когда думать уже трудно',
+    'Соберёте личный протокол под свои триггеры, признаки и импульсы'
+  ],
+  body: `
+  <div class="do">
+    <div class="tiny">Узнаёте?</div>
+    <p>Долгий стрессовый период, конфликт с партнёром. Вы понимаете, что отвечать сгоряча не надо. Знаете, что длинное сообщение на эмоциях только ухудшит разговор. Знаете, что сначала стоит разобраться в фактах.</p>
+    <p>И всё-таки открываете чат и начинаете писать. Стираете, пишете снова, уже не столько решая вопрос, сколько выкладывая всё, что идёт в голову. Отправляете. Через двадцать минут перечитываете: зачем я это написал?</p>
+  </div>
+
+  <p>Проблема не в нехватке знаний. Человек может десять раз сказать себе «в следующий раз я так не буду», прекрасно понимать, как вести переговоры, знать все свои слабые места — и в конкретный момент всё равно сделать то, чего не собирался.</p>
+
+  <p><b>Потому что между пониманием и действием есть ещё одно звено. Оно называется состоянием.</b></p>
+
+  <p>Эмоция не просто появляется внутри и исчезает. Она меняет, как быстро вы принимаете решение, на что обращаете внимание, какие варианты замечаете и какое действие кажется очевидным. Эмоциональный импульс возникает раньше, чем вы успеваете его заметить.</p>
+
+  <div class="ex"><b>Клиент пишет:</b> «Мы не готовы продолжать работу, давайте вернёмся к вопросу позже». Само по себе это не значит, что клиент потерян навсегда. Но под нагрузкой появляется тревога — и вместе с ней желание срочно написать, позвонить, дать скидку, начать объяснять ценность, надавить на срочность. Хотя пять минут назад тот же человек спокойно спросил бы: «Что именно изменилось? Что должно произойти, чтобы мы вернулись к обсуждению?» Факты те же. Изменилось состояние.</div>
+
+  <h2>Цепочка</h2>
+
+  <p>Между событием и действием почти никогда нет прямой линии. Там шесть звеньев:</p>
+
+  <div class="chain">
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Событие</b><span>Встреча отменилась, задача не выполнена, продажи ниже плана. Само по себе событие ничего не говорит о том, что делать</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Интерпретация</b><span>«Что это значит». Клиент отменил встречу: изменились приоритеты? не видит ценности? тянет время? мы плохо провели прошлую? Ни одно объяснение не является фактом — это версии</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Эмоция</b><span>Возникает не на событие, а на значение, которое вы ему придали. Решили «клиент занят» — почти ничего. «Собирается уйти» — тревога. «Игнорирует» — злость. «Я сам всё испортил» — вина</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Импульс</b><span>Желание что-то сделать. Отвечает не на вопрос «что будет лучше для задачи», а на вопрос «что мне сделать прямо сейчас, чтобы изменить своё состояние»</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Решение</b><span>Здесь появляется выбор. И здесь же он чаще всего пропускается</span></div></div>
+    <div class="link"><div class="rail"><div class="dot"></div></div><div><b>Действие</b><span>Сообщение отправлено, скидка дана, сотрудник уволен, деньги переведены</span></div></div>
+  </div>
+
+  <p>Поэтому вопрос «почему я так сделал» почти бесполезен. Полезнее разобрать всю цепочку: что произошло, чем я это наделил, что почувствовал, что мне захотелось сделать, что в итоге сделал. И только потом — <b>что из этого было моим решением, а что произошло автоматически.</b></p>
+
+  <div class="card">
+    <div class="tiny">Различие, с которого всё начинается</div>
+    <p style="margin:12px 0 8px"><b>«Мне хочется это сделать»</b> — факт вашего состояния.</p>
+    <p style="margin:0 0 12px"><b>«Мне стоит это сделать»</b> — вывод о задаче.</p>
+    <p style="margin:0">Они могут совпадать. Но совпадать не обязаны. Мне хочется ответить резко — это ещё не аргумент в пользу резкого ответа. Я очень устал от проекта — усталость не отвечает на вопрос, стоит ли его закрывать.</p>
+  </div>
+
+  <h2>Эмоция — сигнал, но не инструкция</h2>
+
+  <p>Здесь легко провалиться в одну из двух крайностей. Первая: эмоции мешают, надо их контролировать. Вторая: я так чувствую, значит это правда, и этому нужно следовать. Обе создают проблемы.</p>
+
+  <p>Утром вы открываете рабочий чат: «Нам нужно серьёзно обсудить твоё решение по проекту». Появляется тревога — это нормально, мозг заметил потенциальную угрозу. Но тревога не говорит, что партнёр хочет прекратить сотрудничество. Она говорит одно: <b>здесь есть неопределённость и потенциально важные последствия.</b> Это уже полезная информация.</p>
+
+  <p>Ошибка начинается, когда сигнал превращают в вывод («партнёр недоволен, сейчас будет конфликт»), а вывод — в действие («надо срочно оправдаться»). Факта при этом так и не появилось.</p>
+
+  <div class="card">
+    <div class="tiny">Три вещи, между которыми не должно стоять знака равенства</div>
+    <p style="margin:12px 0 6px"><b>Я сейчас злюсь</b> — чувство.</p>
+    <p style="margin:0 0 6px"><b>Со мной обошлись несправедливо</b> — интерпретация.</p>
+    <p style="margin:0 0 12px"><b>Поэтому я сейчас напишу всё, что о нём думаю</b> — действие.</p>
+    <p style="margin:0">Можно злиться и ошибаться в оценке. Можно злиться и быть правым. Можно считать ситуацию несправедливой и всё равно решить не выяснять отношения сейчас. Эмоция не исчезает оттого, что вы перестали ей подчиняться, — она просто перестаёт быть единственным источником решения.</p>
+  </div>
+
+  <h3>Что сообщает каждая эмоция</h3>
+  <p class="small">Это не словарь, где каждой эмоции соответствует одна причина. Общий принцип: эмоция подсвечивает то, что сейчас имеет для вас особое значение.</p>
+
+  <div class="signals">
+    <div class="sig"><b>Страх</b>Здесь возможна угроза</div>
+    <div class="sig"><b>Злость</b>Препятствие, конфликт или нарушение того, что вы считаете допустимым</div>
+    <div class="sig"><b>Тревога</b>Неопределённость и риск последствий</div>
+    <div class="sig"><b>Обида</b>Несправедливое отношение или нарушенные значимые ожидания</div>
+    <div class="sig"><b>Стыд</b>Угроза самооценке или тому, как вас оценивают другие</div>
+  </div>
+
+  <p>Выключить эмоции — плохая стратегия: выключается сигнал, а проблема остаётся, просто вы перестаёте её замечать.</p>
+
+  <div class="ex"><b>Страх как инструмент.</b> Предпринимателю предложили войти в новый проект, он чувствует страх. Можно сказать «страх мешает, надо быть смелее». А можно спросить: что именно мой страх считает опасным? И появятся версии — слишком большой финансовый риск, нехватка информации, зависимость от одного партнёра, страх потерять заработанное. Или окажется, что ничего конкретного нет, это просто боязнь неизвестности. Один страх подкинул несколько направлений для проверки.</div>
+
+  <div class="ex"><b>Злость как инструмент.</b> Сотрудник снова нарушил договорённость. Можно сразу давить: сколько раз тебе объяснять. А можно спросить: что именно меня задело? Сорванный срок? Нарушенная договорённость? То, что снова придётся всё контролировать самому? Или злость сильнее события, потому что вы две недели работаете на пределе? Это разные ситуации и разные решения. Выговор сотрудник, скорее всего, получит в любом случае — но по другой причине.</div>
+
+  <blockquote>Эмоция может быть правильным сигналом и плохим советчиком по конкретному действию.</blockquote>
+
+  <p>Страх верно сообщит, что есть риск, — но не ответит, идти ли в сделку. Злость верно сообщит, что границы нарушены, — но не ответит, нужно ли отстаивать их прямо сейчас. Тревога верно сообщит, что неопределённости много, — но не ответит, надо ли всё срочно контролировать.</p>
+
+  <div class="note">
+    <b>Про стратегию «сначала успокоюсь, потом решу».</b> Она не работает, потому что нужного состояния можно не дождаться. В бизнесе решения принимаются там, где эмоции убрать невозможно: на кону крупные суммы, договорённости нарушаются, давление постоянно. Реалистичная задача другая — <b>замечать, что со мной происходит, понимать, какую информацию даёт эмоция, и отдельно принимать решение о действии.</b>
+  </div>
+
+  <h3>Почему импульс так убедителен</h3>
+
+  <p>Импульс действительно приносит облегчение. Резкий ответ на несколько минут даёт ощущение контроля. Десятая проверка отчётов — ощущение, что вы что-то контролируете. Отказ от сделки — мгновенное облегчение.</p>
+
+  <p><b>Но облегчение не является признаком хорошего решения.</b> Часто человек действует не чтобы решить проблему, а чтобы перестать чувствовать то, что чувствует. Это две разные задачи.</p>
+
+  <h2>Как поймать себя до того, как понесло</h2>
+
+  <p>Самая полезная точка — не когда вы уже сорвались, а раньше. После отправленного сообщения остаётся только разбирать последствия. Интереснее момент, когда вы ещё ничего не сделали, но уже чувствуете, что начинаете меняться.</p>
+
+  <p>Разгон почти никогда не начинается с действия. Сначала меняется состояние, потом внимание, речь, мышление — и только потом появляется поступок, о котором можно пожалеть.</p>
+
+  <div class="ex"><b>Как это выглядит в спорте.</b> Профессионал не ждёт, пока техника развалится целиком. У него есть сигналы: начал торопиться, поменялся ритм, появилось напряжение, ушла точность. Киберспортсмен ещё не совершил критической ошибки, но уже быстрее жмёт кнопки, хуже держит карту, перестаёт слышать команду. Вот это и есть рабочая точка: ошибка не произошла, качество начало меняться.</div>
+
+  <div class="ex"><b>Как это выглядит на переговорах.</b> Партнёр говорит то, с чем вы категорически не согласны. Появляется раздражение. Вы начинаете говорить громче. Перестаёте задавать вопросы. Формулируете ответ, пока он ещё говорит. Появляется мысль «да что я вообще ему объясняю». Формально не произошло ничего непоправимого — но способ принимать информацию у вас уже изменился.</div>
+
+  <h3>Четыре уровня, на которых видно разгон</h3>
+
+  <div class="strats">
+    <div class="strat" data-n="1"><b>Тело</b><span>Напряжение, учащённое дыхание, жар, дрожь, сжатая челюсть, зажатые плечи, невозможно спокойно сидеть. Самый надёжный уровень — и самый трудный, потому что многие в стрессе тело просто не чувствуют.</span></div>
+    <div class="strat" data-n="2"><b>Внимание</b><span>Зацикливаетесь на одной детали. Перестаёте замечать часть информации. Снова и снова возвращаетесь к одной мысли. Начинаете искать подтверждение тому, что уже решили.</span></div>
+    <div class="strat" data-n="3"><b>Мышление</b><span>Появляются крайние формулировки: всегда, никогда, всё, ничего, только так, другого варианта нет, он специально, надо срочно.</span></div>
+    <div class="strat" data-n="4"><b>Поведение</b><span>Говорите быстрее, пишете резче, перебиваете, начинаете контролировать каждую мелочь — или наоборот откладываете. Самый заметный уровень: если первые три уловить сложно, начинайте с этого.</span></div>
+  </div>
+
+  <div class="note">
+    <b>Не пытайтесь точно назвать эмоцию.</b> В момент напряжения не нужно разбираться, испытываете вы смесь тревоги, раздражения и фрустрации или что-то ещё. Достаточно заметить: я ускорился. Я давлю. Я уже не слушаю. Мне срочно надо что-то сделать. Задача не разобраться в своей психике, а поймать момент, когда состояние начинает управлять поведением.
+  </div>
+
+  <p><b>Разгон бывает и приятным.</b> После удачной сделки, серии побед, крупного результата появляется ощущение «теперь я точно понимаю, как всё работает». Осторожность снижается, проверки становятся короче, решения быстрее, риски кажутся меньше. Кураж сужает пространство выбора ровно так же.</p>
+
+  <details>
+    <summary>Если не получается найти свои признаки</summary>
+    <p>Чужое состояние мы читаем гораздо легче собственного. Спросите у того, кому доверяете и кто давно рядом — партнёра, коллегу, члена семьи: «Как ты понимаешь, что я начинаю злиться? Что я делаю, когда тревожусь? Какие признаки ты у меня замечаешь?»</p>
+    <p>Ответы обычно точнее, чем собственные наблюдения.</p>
+  </details>
+
+  <h2>Физический стоп</h2>
+
+  <p>Заметить мало. Можно прекрасно понимать «я сейчас злой» и продолжать писать сообщение на эмоциях. Нужен способ физически прервать автоматическое продолжение реакции.</p>
+
+  <p>Частая ошибка — пытаться остановить состояние ещё большим количеством мыслей. «Так, спокойно, не злись, соберись, надо мыслить рационально». Проблема в том, что способность спокойно думать в этот момент как раз и снижена. <b>Поэтому мы начинаем не с анализа, а с торможения действия.</b></p>
+
+  <div class="card">
+    <div class="tiny">Что такое физический стоп</div>
+    <p style="margin:12px 0 0">Закрыть чат. Положить телефон. Встать из-за стола. Отойти от компьютера. Сделать несколько циклов дыхания. Выйти из переговорной на пять минут. Не нажимать «отправить», даже если текст уже набран. Не переводить деньги. Не подписывать документ прямо сейчас. Не принимать решение в ту секунду, когда в голове звучит «срочно».</p>
+  </div>
+
+  <p>Почему это работает лучше, чем попытка передумать: импульс уже связан с конкретным поведением. Раздражение — с набором сообщения. Тревога — с бесконечной проверкой цифр. Азарт — с желанием поднять ставку. <b>Продолжая действие, вы продолжаете подогревать состояние.</b> Написали ещё предложение, открыли ещё отчёт — система разгоняется дальше.</p>
+
+  <p>Поэтому: не убедили себя, что злиться не надо, — <i>перестали писать</i>. Не убедили себя, что тревожиться не надо, — <i>перестали проверять</i>.</p>
+
+  <blockquote>Стоп отменяет не действие. Стоп отменяет автоматизм.</blockquote>
+
+  <p>Получили неприятное сообщение, хочется ответить сразу. Закрыли чат. Через десять минут вернулись и поняли: ответить нужно. Отлично — вы отвечаете. Действие осталось тем же, изменилось другое: теперь это не реакция на всплеск, а ваше решение. А иногда после паузы выясняется, что отвечать вы пока не готовы. Это тоже результат.</p>
+
+  <h3>Три способа, которые работают быстро</h3>
+
+  <div class="signals">
+    <div class="sig"><b>Холод</b>Умыться очень холодной водой или охладить руки и приложить к шее. Секунд тридцать. Резкое изменение температуры перезагружает нервную систему и открывает то самое окно для вопроса.</div>
+    <div class="sig"><b>Дыхание</b>Несколько циклов с длинным выдохом — выдох заметно дольше вдоха. Или дыхание квадратом: пять секунд вдох, пять задержка, пять выдох, пять задержка, три-пять раз. Резко и часто дышать не нужно.</div>
+    <div class="sig"><b>Движение</b>Встать, пройтись, выйти из комнаты, поприседать, размяться. Эмоция хочет действия — вы даёте ей действие, просто не то, которого она требует.</div>
+  </div>
+
+  <div class="note">
+    <b>Как понять, что стопа хватило.</b> Критерий не «я успокоился» — спокойствия мы не ждём. Критерий: <b>я снова могу выбирать.</b> Вы всё ещё злитесь, но можете перечитать сообщение и не напечатать ответ сразу. Вы всё ещё тревожитесь, но можете посмотреть на цифры и спросить: это то, что я реально знаю? Вы всё ещё боитесь, но видите два-три варианта вместо одного.
+  </div>
+
+  <div class="card">
+    <div class="tiny">Стоп — это не избегание</div>
+    <p style="margin:12px 0 8px"><b>Избегание:</b> мне неприятно, поэтому я вообще не буду к этому возвращаться.</p>
+    <p style="margin:0"><b>Стоп:</b> сейчас я не буду действовать на автомате, я вернусь к этому, когда смогу выбирать.</p>
+  </div>
+
+  <p>Отдельно про необратимое. Отправленное письмо можно объяснить, но репутационный конфликт исправить сложнее. Непродуманную скидку можно компенсировать, но условия уже зафиксированы. За резкую фразу можно извиниться, но человек её уже услышал. Переведённые деньги не возвращаются нажатием кнопки. <b>Чем дороже и необратимее действие, тем выше ценность паузы.</b></p>
+
+  <h2>Факт → цель → действие</h2>
+
+  <p>Пауза сама по себе ничего не решает: можно остановиться, а через десять минут открыть чат и написать то же самое. После стопа нужна рабочая последовательность из трёх вопросов.</p>
+
+  <div class="stages">
+    <div class="stage" style="--c:var(--s6)">
+      <div class="rail"><div class="num">1</div><i></i></div>
+      <div><h3>Что я знаю</h3>
+        <p>Только то, что можно подтвердить. Клиент приостановил работу. Сотрудник не выполнил задачу в срок. Продажи ниже плана.</p>
+        <p>«Клиент потерял интерес», «сотруднику всё равно», «партнёр меня продавливает», «компания скоро развалится» — это интерпретации. Думать их не запрещено. Выдавать за факты — нельзя.</p>
+        <p class="marker">После эмоционального всплеска особенно важно: эмоции быстро превращают предположение в уверенность.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s5)">
+      <div class="rail"><div class="num">2</div><i></i></div>
+      <div><h3>Что я хочу получить</h3>
+        <p>Не «что мне хочется сделать», а какой результат мне нужен.</p>
+        <p>Клиент отказался от встречи — цель может быть понять причину, вернуть переговоры, сохранить отношения или просто закрыть вопрос. Сотрудник сорвал срок — цель не выплеснуть раздражение, а понять причину и не допустить повтора.</p>
+        <p class="marker"><span>Ключевое различие:</span> импульс ориентирован на изменение состояния, цель — на изменение ситуации. Эмоция хочет облегчения, цель требует результата.</p></div>
+    </div>
+
+    <div class="stage" style="--c:var(--s1)">
+      <div class="rail"><div class="num">3</div><i></i></div>
+      <div><h3>Какое действие двигает меня к цели</h3>
+        <p>Не десять действий. Одно ближайшее.</p>
+        <p>Цель понять причину отказа — действие задать два конкретных вопроса. Цель разобраться со сорванной задачей — поговорить и выяснить, где именно произошёл сбой. Цель понять падение продаж — разобрать воронку по этапам, а не менять всё сразу.</p>
+        <p class="marker">После разгона хочется совершить одно большое действие, которое всё изменит. Именно здесь полезно уменьшить масштаб.</p></div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>Порядок обязателен.</b> Сначала факт, потом цель, потом действие. Если решение уже принято, а факты и цель подбираются под него — это не протокол, а рационализация. Она вредит больше, чем импульс, потому что выглядит логичной.
+  </div>
+
+  <p>Когда использовать полный протокол проверки реальности из прошлого урока, а когда эти три вопроса? Полный — когда вы запутались и решение серьёзное: брать ли кредит, закрывать ли направление. Три вопроса — для повседневности, и её большинство.</p>
+
+  <details>
+    <summary>Дополнительная проверка решения</summary>
+    <p>После паузы спросите себя: если бы я сейчас ничего не чувствовал, я выбрал бы то же самое действие?</p>
+    <p>Если да, потому что факты и цель остались теми же, — решение выдерживает проверку. Если в голове звучит «мне просто хочется сделать это прямо сейчас» — стоит остановиться ещё: решение пока обслуживает состояние, а не задачу.</p>
+    <p>Проверка подходит не всем — некоторым сложно представить себя без эмоций. Тогда пропустите.</p>
+  </details>
+
+  <p>И важное: правильное решение после паузы не обязано быть приятным. Иногда после того, как вы остыли, всё равно придётся сделать неприятное. <b>Пауза нужна не для того, чтобы решение стало комфортным, а для того, чтобы оно стало осознанным.</b></p>
+
+  <p>Иногда после всей процедуры выясняется, что первоначальный импульс был верным. Вы действительно хотели прекратить сотрудничество — и его действительно нужно прекратить. Тогда вы делаете ровно то же самое, но уже потому, что решение осталось прежним после проверки. В этом и смысл: не делать всегда противоположное первому желанию, а понимать, что <b>первое желание — это информация для решения, но не само решение.</b></p>
+
+  <h2>Практика: личный протокол</h2>
+
+  <p>Универсального списка признаков не существует. У каждого свои ситуации, в которых теряется качество решений, свои типичные признаки и свои импульсы. Соберите инструкцию под себя.</p>
+
+  <div class="qs">
+    <div class="q">Что меня обычно запускает<em>Триггер должен быть конкретным. Не «стресс», а «когда клиент после нескольких недель переговоров внезапно говорит, что ему нужно подумать». Не «конфликты», а «когда сотрудник повторно нарушает договорённость после того, как я объяснил последствия»</em></div>
+    <div class="q">Как я понимаю, что начал разгоняться<em>Не эмоция, а ранний признак. Что происходит за несколько минут или секунд до того, как я начинаю действовать</em></div>
+    <div class="q">Что мне обычно хочется сделать в таком состоянии<em>«Я злюсь» недостаточно. «Когда я злюсь, мне хочется написать резкое сообщение» — вот это работает</em></div>
+    <div class="q">Как выглядит мой стоп<em>Максимально простое физическое действие. Он должен срабатывать тогда, когда вы плохо соображаете</em></div>
+    <div class="q">Какие вопросы я задаю себе после стопа<em>Что я знаю. Что я хочу получить. Какое действие двигает меня к цели</em></div>
+    <div class="q">Моё действие<em>Только если ситуация повторяется одинаково и её можно зашаблонить. Иначе это звено пропускается</em></div>
+  </div>
+
+  <div class="card">
+    <div class="tiny">Пример собранного протокола</div>
+    <p style="margin:12px 0 6px"><b>Триггер:</b> меня критикуют.</p>
+    <p style="margin:0 0 6px"><b>Ранний признак:</b> начинаю перебивать, формулирую ответ, пока человек ещё говорит.</p>
+    <p style="margin:0 0 6px"><b>Импульс:</b> доказать, что он не прав.</p>
+    <p style="margin:0 0 6px"><b>Стоп:</b> не отвечать сразу, дать договорить. При необходимости выйти на пару минут.</p>
+    <p style="margin:0 0 6px"><b>Вопрос:</b> что из сказанного может помочь моей задаче?</p>
+    <p style="margin:0"><b>Действие:</b> сначала уточнить конкретный факт, потом отвечать. Я могу принимать за критику то, что критикой не является.</p>
+  </div>
+
+  <div class="note">
+    <b>Можно уложить в одну строку:</b> когда происходит X, я замечаю Y, но не делаю Z — ставлю паузу и спрашиваю, что сейчас нужно моей задаче.<br><br>
+    Держите протокол там, где до него легко дотянуться: в заметках телефона, на рабочем столе, на листке перед глазами. Если вы не можете вспомнить его в момент перегрева — упрощайте, пока не сможете. Протокол должен работать не в спокойной ситуации, а тогда, когда хочется сделать прямо противоположное.
+  </div>
+
+  <p>Не пытайтесь сразу написать протокол на все случаи жизни. Возьмите один повторяющийся сценарий, внедрите его, потом добавьте следующий.</p>
+
+  <details>
+    <summary>Разбор после срывов</summary>
+    <p>С частью ситуаций вы научитесь справляться быстро. С теми, где не получилось, полезно делать короткий разбор — не чтобы поругать себя, а чтобы улучшить систему.</p>
+    <p>Что меня запустило? Где я заметил разгон — и заметил ли вообще? Мог ли я поставить стоп раньше? Где именно была точка, в которой я ещё мог выбирать?</p>
+    <p>Со временем накопится материал, который доведёт последовательность до автоматизма.</p>
+  </details>
+  `,
+  takeaways: [
+    'Между пониманием и действием стоит состояние — поэтому знать и делать это разные вещи.',
+    '«Мне хочется» и «мне стоит» могут совпадать, но совпадать не обязаны.',
+    'Эмоция — правильный сигнал и плохой советчик по конкретному действию.',
+    'Облегчение от импульса не является признаком хорошего решения.',
+    'Разгон начинается раньше поступка: сначала тело, внимание, мышление, потом поведение.',
+    'Физический стоп отменяет не действие, а автоматизм.',
+    'Эмоция сообщает мне что-то важное, а решение всё равно принимаю я.'
+  ]
+}
+
+};
+
+</script>
+<script>
+/* ═══════════ НАСТРОЙКА ═══════════
+   Вставьте URL веб-приложения из Apps Script:
+   Развернуть → Новое развёртывание → Веб-приложение */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyH98GjFxvp5xhikmAjkrrO4zUKLrYBfh_x8WlT4Js1bQ_LJgGGIqdKzogv7esRLvAl0A/exec';
+/* ════════════════════════════════ */
+
+const STATE_META = {
+  cold:  {label:'Холодная голова', color:'var(--cold)'},
+  tired: {label:'Усталость',       color:'var(--tired)'},
+  tilt:  {label:'Тильт',           color:'var(--tilt)'},
+  fear:  {label:'Страх',           color:'var(--fear)'},
+  prove: {label:'Хотел доказать',  color:'var(--prove)'}
+};
+const DOW = ['пн','вт','ср','чт','пт','сб','вс'];
+const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+
+let S = {token:null, user:null, data:null, curator:null, view:'lessons', lesson:null};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nl = s => esc(s).replace(/\n/g,'<br>');
+
+async function api(action, payload){
+  const res = await fetch(API_URL, {
+    method:'POST',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({action, token:S.token}, payload||{}))
+  });
+  const data = await res.json();
+  if(!data.ok) throw new Error(data.error || 'Что-то пошло не так');
+  return data;
+}
+
+function today(){ return iso(new Date()); }
+function iso(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function human(ds){ const p=String(ds).split('-'); return p.length<3?ds:Number(p[2])+' '+MON[Number(p[1])-1]; }
+function monday(ds){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return iso(d); }
+function addDays(ds,n){ const d=new Date(ds+'T00:00:00'); d.setDate(d.getDate()+n); return iso(d); }
+function plural(n,a,b,c){ const x=Math.abs(n)%100,y=x%10;
+  if(x>10&&x<20)return c; if(y>1&&y<5)return b; if(y===1)return a; return c; }
+
+function toast(msg,isErr){
+  const t=$('#toast'); t.textContent=msg; t.className='toast'+(isErr?' err':'');
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.add('hidden'),3200);
+}
+function openSheet(html){
+  $('#sheetIn').innerHTML=html; $('#sheet').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+}
+function closeSheet(){
+  $('#sheet').classList.add('hidden'); $('#sheetIn').innerHTML=''; document.body.style.overflow='';
+}
+$('#sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+
+/* ─── вход ─── */
+$('#loginBtn').addEventListener('click', doLogin);
+$('#code').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+
+async function doLogin(){
+  const code=$('#code').value.trim(), err=$('#loginErr');
+  err.classList.add('hidden');
+  if(!code){ err.textContent='Введите код'; err.classList.remove('hidden'); return; }
+  const btn=$('#loginBtn'); btn.disabled=true; btn.textContent='Проверяем…';
+  try{
+    const r=await api('login',{code, token:null});
+    S.token=r.token; localStorage.setItem('nu_token', r.token);
+    await boot();
+  }catch(e){ err.textContent=e.message; err.classList.remove('hidden'); }
+  finally{ btn.disabled=false; btn.textContent='Войти'; }
+}
+
+async function boot(){
+  const r=await api('state');
+  S.user=r.user; S.data=r;
+  $('#login').classList.add('hidden');
+  $('#app').classList.remove('hidden');
+  if(r.settings.curatorTg) $('#curTg').textContent=r.settings.curatorTg;
+  if(r.user.role==='куратор') document.querySelector('nav [data-view="people"]').classList.remove('hidden');
+  render();
+}
+
+function logout(){ localStorage.removeItem('nu_token'); location.reload(); }
+
+function weekLabel(){
+  const st=S.data.settings.startDate, total=Number(S.data.settings.weeks||6);
+  if(!st) return 'тренинг идёт';
+  const diff=Math.floor((new Date(today())-new Date(monday(st)))/86400000);
+  return 'неделя '+Math.min(Math.max(Math.floor(diff/7)+1,1),total)+' из '+total;
+}
+
+function topbar(){
+  if(S.view==='lesson'){
+    const l=S.data.lessons.find(x=>x.num===S.lesson);
+    $('#topbar').innerHTML=`<button class="back" onclick="go('lessons')">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Уроки</button>
+      <span class="prog">Урок ${l.num} из ${S.data.lessons.length}</span>`;
+    $('#nav').classList.add('hidden');
+  }else{
+    $('#topbar').innerHTML=`<div class="brand">новый уровень<span>${esc(weekLabel())}</span></div>
+      <div class="who"><b>${esc(S.user.name)}</b><button class="linkout" onclick="logout()">Выйти</button></div>`;
+    $('#nav').classList.remove('hidden');
+  }
+}
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));
+function go(view, num){
+  S.view=view; if(num) S.lesson=num;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.view===view)));
+  ['lessons','lesson','diary','map','people'].forEach(v=>$('#v-'+v).classList.toggle('hidden',v!==view));
+  window.scrollTo(0,0);
+  render();
+}
+
+function render(){
+  topbar();
+  ({lessons:renderLessons, lesson:renderLesson, diary:renderDiary,
+    map:renderMap, people:renderPeople}[S.view])();
+}
+
+async function reload(){ S.data=await api('state'); render(); }
+
+/* ═══════════ УРОКИ ═══════════ */
+function renderLessons(){
+  const ls=S.data.lessons;
+  const done=n=>{
+    const ts=S.data.tasks.filter(t=>Number(t.lessonNum)===n);
+    const d=ts.filter(t=>S.data.answers.some(a=>a.taskId===t.id)).length;
+    return ts.length? d+' из '+ts.length+' домашек' : '';
+  };
+  $('#v-lessons').innerHTML=`
+    <div class="eyebrow">Программа · ${ls.length} ${plural(ls.length,'урок','урока','уроков')}</div>
+    <h1>Уроки</h1>
+    <p class="lead">Теория и практика каждой встречи. Запись и слайды — внутри урока.</p>
+    ${ls.map(l=>{
+      const has=window.LESSONS && window.LESSONS[l.num];
+      const open=l.open && has;
+      return `<button class="lesson ${open?'':'locked'}" ${open?`data-l="${l.num}"`:'disabled'}>
+        <span class="n">0${l.num}</span>
+        <span class="t">
+          <b>${esc(l.title)}</b>
+          <span>${esc(l.subtitle||'')}</span>
+          <span class="meta">${!l.open?'откроется позже':(!has?'материал готовится':
+            [l.date?human(l.date):'', done(l.num)].filter(Boolean).join(' · '))}</span>
+        </span>
+      </button>`;
+    }).join('')}`;
+  $('#v-lessons').querySelectorAll('[data-l]').forEach(b=>
+    b.addEventListener('click',()=>go('lesson',Number(b.dataset.l))));
+}
+
+function renderLesson(){
+  const l=S.data.lessons.find(x=>x.num===S.lesson);
+  const c=window.LESSONS[l.num];
+  const tasks=S.data.tasks.filter(t=>Number(t.lessonNum)===l.num);
+
+  $('#v-lesson').innerHTML=`
+    <div class="eyebrow">Урок ${l.num}${l.date?' · '+human(l.date):''}</div>
+    <h1>${esc(l.title)}</h1>
+    <div class="lede"><div class="tiny">Главная мысль</div><p>${esc(c.lede)}</p></div>
+    <div class="goals">${c.goals.map(g=>
+      `<div class="goal"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>${esc(g)}</span></div>`).join('')}</div>
+
+    <div class="media">
+      <div class="slot">
+        <div class="slot-head"><svg viewBox="0 0 24 24"><path d="M4 6h11v12H4zM15 10l5-3v10l-5-3z"/></svg><b>Запись встречи</b></div>
+        <div class="frame">${l.video
+          ? `<iframe src="https://www.youtube-nocookie.com/embed/${esc(l.video)}" title="Запись урока ${l.num}"
+               loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+          : `<div class="blank"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+               <span>Ссылка добавляется в таблице, лист «Уроки»</span></div>`}</div>
+        <div class="slot-foot">${l.video
+          ? `<a href="https://youtu.be/${esc(l.video)}" target="_blank" rel="noopener">Открыть на YouTube</a>`
+          : 'Пока не загружено'}</div>
+      </div>
+      <div class="slot">
+        <div class="slot-head"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM10 20h4M12 16v4"/></svg><b>Презентация</b></div>
+        <div class="frame">${slidesHTML(l.slides)}</div>
+        <div class="slot-foot">${l.slides
+          ? `<a href="${esc(l.slides)}" target="_blank" rel="noopener">Открыть отдельно</a>`
+          : 'Пока не загружено'}</div>
+      </div>
+    </div>
+
+    ${c.body}
+
+    ${tasks.map(t=>taskHTML(t)).join('')}
+
+    <h2>Что забрать с собой</h2>
+    <div class="takeaways">${c.takeaways.map(t=>
+      `<div class="tk"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span>${esc(t)}</span></div>`).join('')}</div>
+  `;
+  $('#v-lesson').querySelectorAll('[data-task]').forEach(b=>
+    b.addEventListener('click',()=>openTask(b.dataset.task)));
+}
+
+function slidesHTML(url){
+  if(!url) return `<div class="blank"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+    <span>Слайды к уроку. Ссылка добавляется в таблице</span></div>`;
+  if(/docs\.google\.com\/presentation/.test(url)){
+    const embed=url.replace(/\/(edit|pub|view).*$/,'/embed');
+    return `<iframe src="${esc(embed)}" title="Презентация" loading="lazy" allowfullscreen></iframe>`;
+  }
+  return `<div class="blank"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4zM10 20h4"/></svg>
+    <span>Откроется в отдельной вкладке</span></div>`;
+}
+
+function taskHTML(t){
+  const a=S.data.answers.find(x=>x.taskId===t.id);
+  const badge=!a?'<span class="badge">Не сдано</span>'
+    :a.status==='Проверено'?'<span class="badge done">Проверено</span>'
+    :'<span class="badge sent">Отправлено</span>';
+  return `<div class="hw">
+    <div class="spread"><div class="tiny">Домашнее задание</div>${badge}</div>
+    <h2 style="margin:8px 0 6px">${esc(t.title)}</h2>
+    <p style="margin:0">${nl(t.about)}</p>
+    ${a&&a.feedback?`<div class="fb"><div class="tiny">Куратор</div>${nl(a.feedback)}</div>`:''}
+    <button class="btn wide" style="margin-top:18px" data-task="${esc(t.id)}">${a?'Открыть ответ':'Сдать домашку'}</button>
+  </div>`;
+}
+
+function openTask(taskId){
+  const t=S.data.tasks.find(x=>x.id===taskId);
+  const a=S.data.answers.find(x=>x.taskId===taskId)||{};
+  openSheet(`
+    <div class="sheet-top"><h2 style="margin:0">${esc(t.title)}</h2>
+      <button class="btn ghost sm" onclick="closeSheet()">Закрыть</button></div>
+    <p class="small">${nl(t.about)}</p>
+    ${a.feedback?`<div class="fb"><div class="tiny">Куратор</div>${nl(a.feedback)}</div>`:''}
+    <label class="f" style="margin-top:18px"><span class="q">Ответ</span>
+      <textarea id="a-text" style="min-height:150px">${esc(a.text||'')}</textarea></label>
+    <label class="f"><span class="q">Ссылка</span>
+      <span class="hint">Если ответ в документе или таблице</span>
+      <input type="url" id="a-link" placeholder="https://" value="${esc(a.link||'')}"></label>
+    <div id="a-err" class="err-inline hidden"></div>
+    <button class="btn wide" id="a-save">${a.id?'Сохранить':'Отправить куратору'}</button>`);
+  $('#a-save').addEventListener('click',async()=>{
+    const err=$('#a-err'); err.classList.add('hidden');
+    const btn=$('#a-save'); btn.disabled=true; btn.textContent='Отправляем…';
+    try{
+      await api('saveAnswer',{answer:{taskId, text:$('#a-text').value, link:$('#a-link').value}});
+      await reload(); closeSheet(); toast('Домашка отправлена');
+    }catch(e){
+      err.textContent=e.message; err.classList.remove('hidden');
+      btn.disabled=false; btn.textContent='Отправить куратору';
+    }
+  });
+}
+
+/* ═══════════ ДНЕВНИК ═══════════ */
+function calcStreak(ds){
+  const set=new Set(ds.map(d=>d.date));
+  let cur=set.has(today())?today():addDays(today(),-1);
+  if(!set.has(cur)) return 0;
+  let n=0; while(set.has(cur)){ n++; cur=addDays(cur,-1); }
+  return n;
+}
+
+function renderDiary(){
+  const ds=S.data.decisions;
+  const f=renderDiary.filter||'all';
+  const list=f==='all'?ds:ds.filter(d=>d.state===f);
+  const t=ds.find(d=>d.date===today());
+
+  $('#v-diary').innerHTML=`
+    <div class="eyebrow">Курсовая на все ${S.data.settings.weeks||6} недель</div>
+    <h1>Дневник решений</h1>
+    <p class="lead">Одно важное решение в день. К финалу здесь накопится 30–40 разобранных случаев — тогда станут видны повторы.</p>
+
+    <button class="btn wide" id="addBtn">${t?'Дополнить сегодняшнюю запись':'Записать решение'}</button>
+
+    <div class="card">
+      <div class="stat-row">
+        <div class="stat"><div class="n">${ds.length}</div><div class="l">решений разобрано</div></div>
+        <div class="stat"><div class="n">${calcStreak(ds)}</div><div class="l">дней подряд</div></div>
+        <div class="stat"><div class="n">${S.data.answers.length}<span style="font-size:16px;color:var(--dim)">/${S.data.tasks.length}</span></div><div class="l">домашек сдано</div></div>
+      </div>
+    </div>
+
+    <div class="states" style="margin:20px 0 16px">
+      <button class="state-btn" data-f="all" aria-pressed="${f==='all'}" style="--c:var(--muted)"><span class="dot"></span>Все · ${ds.length}</button>
+      ${Object.entries(STATE_META).map(([k,m])=>
+        `<button class="state-btn" data-f="${k}" aria-pressed="${f===k}" style="--c:${m.color}"><span class="dot"></span>${m.label} · ${ds.filter(d=>d.state===k).length}</button>`).join('')}
+    </div>
+
+    ${list.length?list.map(d=>entryHTML(d)).join('')
+      :`<div class="empty"><h3>Пока пусто</h3><p class="small">Записи появятся здесь после первого решения.</p></div>`}`;
+
+  $('#addBtn').addEventListener('click',()=>openDecision(t||null));
+  $('#v-diary').querySelectorAll('[data-f]').forEach(b=>
+    b.addEventListener('click',()=>{ renderDiary.filter=b.dataset.f; renderDiary(); }));
+  bindEntries();
+}
+
+function entryHTML(d){
+  const m=STATE_META[d.state]||STATE_META.cold;
+  const extra=[['Эмоции',d.emotions],['Варианты',d.options],['Почему выбрал',d.choice],
+    ['Чем закончилось',d.outcome],['Что бы изменил',d.change]].filter(p=>String(p[1]||'').trim());
+  return `<article class="entry" style="--c:${m.color}">
+    <div class="spread"><div class="d">${esc(human(d.date))}</div>
+      <span class="chip" style="--c:${m.color}"><span class="dot"></span>${m.label}</span></div>
+    <p class="s">${nl(d.situation)}</p>
+    ${extra.length?`<div class="more" hidden>${extra.map(p=>`<div><b>${p[0]}:</b> ${nl(p[1])}</div>`).join('')}</div>`:''}
+    <div style="display:flex;gap:10px;margin-top:12px">
+      ${extra.length?`<button class="btn ghost sm" data-toggle>Подробнее</button>`:''}
+      <button class="btn ghost sm" data-edit="${esc(d.id)}">Изменить</button>
+    </div></article>`;
+}
+
+function bindEntries(){
+  document.querySelectorAll('#v-diary [data-toggle]').forEach(b=>b.addEventListener('click',()=>{
+    const m=b.closest('.entry').querySelector('.more');
+    const open=!m.hasAttribute('hidden');
+    if(open) m.setAttribute('hidden',''); else m.removeAttribute('hidden');
+    b.textContent=open?'Подробнее':'Свернуть';
+  }));
+  document.querySelectorAll('#v-diary [data-edit]').forEach(b=>b.addEventListener('click',()=>
+    openDecision(S.data.decisions.find(d=>d.id===b.dataset.edit))));
+}
+
+function openDecision(d){
+  d=d||{}; let state=d.state||'cold';
+  openSheet(`
+    <div class="sheet-top"><h2 style="margin:0">${d.id?'Решение':'Новое решение'}</h2>
+      <button class="btn ghost sm" onclick="closeSheet()">Закрыть</button></div>
+    <label class="f"><span class="q">Дата</span>
+      <input type="date" id="f-date" value="${esc(d.date||today())}"></label>
+    <label class="f"><span class="q">Что произошло</span>
+      <span class="hint">Само решение, коротко и по делу</span>
+      <textarea id="f-situation" placeholder="Например: согласился взять клиента на невыгодных условиях">${esc(d.situation||'')}</textarea></label>
+    <label class="f"><span class="q">Какие были эмоции</span>
+      <textarea id="f-emotions">${esc(d.emotions||'')}</textarea></label>
+    <label class="f"><span class="q">Какие были варианты</span>
+      <textarea id="f-options">${esc(d.options||'')}</textarea></label>
+    <label class="f"><span class="q">Почему выбрал этот</span>
+      <span class="hint">Честно: расчёт, привычка, усталость, страх?</span>
+      <textarea id="f-choice">${esc(d.choice||'')}</textarea></label>
+    <label class="f"><span class="q">Чем закончилось</span>
+      <span class="hint">Можно вернуться и дописать позже</span>
+      <textarea id="f-outcome">${esc(d.outcome||'')}</textarea></label>
+    <label class="f"><span class="q">Что бы изменил</span>
+      <textarea id="f-change">${esc(d.change||'')}</textarea></label>
+    <div class="f"><span class="q">В каком состоянии решали</span>
+      <div class="states" id="f-states">${Object.entries(STATE_META).map(([k,m])=>
+        `<button type="button" class="state-btn" data-s="${k}" aria-pressed="${state===k}" style="--c:${m.color}"><span class="dot"></span>${m.label}</button>`).join('')}</div></div>
+    <div id="f-err" class="err-inline hidden"></div>
+    <button class="btn wide" id="f-save">Сохранить</button>
+    ${d.id?`<button class="btn ghost wide danger sm" id="f-del" style="margin-top:10px">Удалить запись</button>`:''}`);
+
+  $('#f-states').querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+    state=b.dataset.s;
+    $('#f-states').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.s===state)));
+  }));
+
+  $('#f-save').addEventListener('click',async()=>{
+    const err=$('#f-err'); err.classList.add('hidden');
+    const dec={id:d.id||'', state, date:$('#f-date').value,
+      situation:$('#f-situation').value, emotions:$('#f-emotions').value,
+      options:$('#f-options').value, choice:$('#f-choice').value,
+      outcome:$('#f-outcome').value, change:$('#f-change').value};
+    if(!dec.situation.trim()){ err.textContent='Опишите, что произошло'; err.classList.remove('hidden'); return; }
+    const btn=$('#f-save'); btn.disabled=true; btn.textContent='Сохраняем…';
+    try{
+      await api('saveDecision',{decision:dec});
+      await reload(); closeSheet(); toast('Решение сохранено');
+    }catch(e){
+      err.textContent=e.message; err.classList.remove('hidden');
+      btn.disabled=false; btn.textContent='Сохранить';
+    }
+  });
+
+  if($('#f-del')) $('#f-del').addEventListener('click',async()=>{
+    if(!confirm('Удалить запись? Вернуть не получится.')) return;
+    try{ await api('deleteDecision',{id:d.id}); await reload(); closeSheet(); toast('Запись удалена'); }
+    catch(e){ toast(e.message,true); }
+  });
+}
+
+/* ═══════════ КАРТА ═══════════ */
+function renderMap(){
+  const start=monday(S.data.settings.startDate||today());
+  const weeks=Number(S.data.settings.weeks||6);
+  const by={}; S.data.decisions.forEach(d=>by[d.date]=d);
+
+  let grid='<div class="map-lab"></div>'+DOW.map(d=>`<div class="map-head">${d}</div>`).join('');
+  for(let w=0;w<weeks;w++){
+    grid+=`<div class="map-lab">н${w+1}</div>`;
+    for(let i=0;i<7;i++){
+      const ds=addDays(start,w*7+i), d=by[ds], m=d?STATE_META[d.state]:null;
+      grid+=`<div class="cell ${d?'filled':''} ${ds>today()?'future':''} ${ds===today()?'today':''}"
+        ${m?`style="background:${m.color}"`:''} title="${esc(human(ds))}${m?' — '+m.label:''}"></div>`;
+    }
+  }
+
+  const counts={}; Object.keys(STATE_META).forEach(k=>counts[k]=S.data.decisions.filter(d=>d.state===k).length);
+  const total=S.data.decisions.length||1;
+  const top=Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
+  const hot=counts.tilt+counts.tired+counts.fear+counts.prove;
+
+  $('#v-map').innerHTML=`
+    <div class="eyebrow">Ваши повторяющиеся паттерны</div>
+    <h1>Карта решений</h1>
+    <p class="lead">Каждая клетка — день. Цвет — состояние, в котором принималось решение. Через шесть недель узор говорит о вас больше, чем любой тест.</p>
+    <div class="card">
+      <div class="map"><div class="map-grid">${grid}</div></div>
+      <div class="legend">${Object.entries(STATE_META).map(([k,m])=>
+        `<span class="chip" style="--c:${m.color}"><span class="dot"></span>${m.label}</span>`).join('')}</div>
+    </div>
+    <div class="card">
+      <div class="tiny" style="margin-bottom:14px">Из чего складываются решения</div>
+      <div class="bars">${Object.entries(STATE_META).map(([k,m])=>`
+        <div class="bar-row"><span class="small">${m.label}</span>
+          <span class="bar-track"><i class="bar-fill" style="--c:${m.color};width:${Math.round(counts[k]/total*100)}%"></i></span>
+          <span class="bar-num">${counts[k]}</span></div>`).join('')}</div>
+    </div>
+    ${S.data.decisions.length>=5?`<div class="card">
+      <div class="tiny">Что видно уже сейчас</div>
+      <p style="margin:10px 0 0">Чаще всего вы решаете в состоянии «${STATE_META[top[0]].label.toLowerCase()}».
+      ${hot?`Не на холодную голову принято ${hot} из ${S.data.decisions.length} — ${Math.round(hot/S.data.decisions.length*100)}%.`:'Все решения — на холодную голову.'}</p>
+      <p class="small" style="margin-top:10px">Возьмите это на разбор ближайшей встречи.</p></div>`
+      :`<div class="card"><p class="small" style="margin:0">Закономерности начнут проступать после пяти записей. Сейчас их ${S.data.decisions.length}.</p></div>`}`;
+}
+
+/* ═══════════ ЛЮДИ ═══════════ */
+async function renderPeople(){
+  const box=$('#v-people');
+  if(!S.curator){
+    box.innerHTML='<p class="small">Загружаем…</p>';
+    try{ S.curator=await api('curator'); }
+    catch(e){ box.innerHTML=`<p class="err-inline">${esc(e.message)}</p>`; return; }
+  }
+  const c=S.curator;
+  const waiting=c.answers.filter(a=>a.status!=='Проверено').length;
+
+  box.innerHTML=`
+    <div class="eyebrow">Кабинет куратора</div>
+    <h1>Люди</h1>
+    <p class="lead">${c.people.length} ${plural(c.people.length,'участник','участника','участников')} · ${waiting} ${plural(waiting,'домашка ждёт','домашки ждут','домашек ждут')} проверки.</p>
+    <button class="btn ghost sm" id="refresh" style="margin-bottom:16px">Обновить</button>
+    ${c.people.map(p=>{
+      const s=p.stats||{decisions:0,answers:0,waiting:0,lastDate:''};
+      const pct=Math.round(s.answers/(c.tasksTotal||1)*100);
+      return `<button class="person" data-p="${esc(p.id)}">
+        <div class="spread"><h3 style="margin:0">${esc(p.name)}</h3>
+          ${s.waiting?`<span class="badge sent">${s.waiting} на проверке</span>`:''}</div>
+        <div class="small" style="margin-top:5px">${s.decisions} ${plural(s.decisions,'решение','решения','решений')} · ${s.answers} из ${c.tasksTotal} домашек${s.lastDate?' · последняя запись '+esc(human(s.lastDate)):' · записей пока нет'}</div>
+        <div class="prog-bar"><i style="width:${pct}%"></i></div></button>`;
+    }).join('')}`;
+
+  $('#refresh').addEventListener('click',()=>{ S.curator=null; renderPeople(); });
+  box.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>openPerson(b.dataset.p)));
+}
+
+function openPerson(userId){
+  const c=S.curator, p=c.people.find(x=>x.id===userId);
+  const mine=c.answers.filter(a=>a.userId===userId);
+  openSheet(`
+    <div class="sheet-top"><h2 style="margin:0">${esc(p.name)}</h2>
+      <button class="btn ghost sm" onclick="closeSheet()">Закрыть</button></div>
+    <p class="small">${p.tg?esc(p.tg)+' · ':''}${p.stats.decisions} ${plural(p.stats.decisions,'решение','решения','решений')} в дневнике</p>
+    ${mine.length?mine.map(a=>{
+      const t=c.tasks.find(x=>x.id===a.taskId)||{title:'Домашка',lessonNum:'?'};
+      return `<div class="task" style="margin-top:12px">
+        <div class="spread"><h3 style="margin:0">Урок 0${esc(t.lessonNum)} · ${esc(t.title)}</h3>
+          <span class="badge ${a.status==='Проверено'?'done':'sent'}">${esc(a.status)}</span></div>
+        <p style="margin:8px 0 0;font-size:15px">${nl(a.text)}</p>
+        ${a.link?`<p style="margin:8px 0 0"><a href="${esc(a.link)}" target="_blank" rel="noopener">Открыть ссылку →</a></p>`:''}
+        <label class="f" style="margin:14px 0 0"><span class="q">Комментарий</span>
+          <textarea data-fb="${esc(a.id)}">${esc(a.feedback||'')}</textarea></label>
+        <button class="btn sm" data-save="${esc(a.id)}">Отправить комментарий</button></div>`;
+    }).join(''):'<div class="empty"><h3>Домашек пока нет</h3></div>'}`);
+
+  $('#sheetIn').querySelectorAll('[data-save]').forEach(b=>b.addEventListener('click',async()=>{
+    const id=b.dataset.save;
+    const text=$('#sheetIn').querySelector('[data-fb="'+id+'"]').value;
+    b.disabled=true; b.textContent='Отправляем…';
+    try{
+      await api('saveFeedback',{id, feedback:text});
+      S.curator=null; closeSheet(); renderPeople(); toast('Комментарий отправлен');
+    }catch(e){ toast(e.message,true); b.disabled=false; b.textContent='Отправить комментарий'; }
+  }));
+}
+
+/* ─── старт ─── */
+(async function(){
+  if(API_URL.indexOf('http')!==0){
+    $('#loginErr').textContent='В index.html не вписан адрес бэкенда (API_URL).';
+    $('#loginErr').classList.remove('hidden');
+    return;
+  }
+  const t=localStorage.getItem('nu_token');
+  if(!t) return;
+  S.token=t;
+  try{ await boot(); }catch(e){ localStorage.removeItem('nu_token'); }
+})();
+</script>
+
+
+</body></html>
