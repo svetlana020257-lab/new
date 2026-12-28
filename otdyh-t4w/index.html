@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>С Новым годом!</title>
+<meta property="og:title" content="С Новым годом!"><meta property="og:description" content="Пора выдохнуть. Откройте конверт">
+<meta name="claude:search" content="Интерактивная открытка с подарочным сертификатом в баню. Нужно сдвинуть ползунок «Разблокировать отдых», и тёмный конверт с сургучной печатью откроется, а из него выйдет сертификат. Тёмное дерево, тёплый свет, медленный пар. Сайт-конверт, электронный подарок, gift card reveal.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=Golos+Text:wght@400;500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#170d08;--ink:#f6e9da;--soft:#d9bfa4;--line:#c99a68}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{position:relative;min-height:100%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;gap:28px;padding:clamp(36px,8vh,72px) 20px 28px;overflow:hidden;--w:min(84vw,460px,56vh);background:linear-gradient(#170d08b0,#170d0880 45%,#170d08e6),url(bg.jpg) center/cover}
+h1{margin:0;font:500 clamp(40px,11vw,58px)/1.05 Cormorant,Georgia,serif;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.steam{position:absolute;inset:0;pointer-events:none}
+.steam i{position:absolute;bottom:-30%;width:90vmax;height:60vmax;margin-left:-45vmax;background:radial-gradient(closest-side,#ffe9d01f,#ffe9d000);animation:rise 18s linear infinite;opacity:0}
+@keyframes rise{30%{opacity:1}100%{opacity:0;transform:translate(6vw,-95vh) scale(1.3)}}
+header{position:relative;text-align:center;transition:opacity .5s}header.off{opacity:0}
+header p{text-wrap:balance;margin:10px 0 0;color:var(--soft);font-size:17px}
+</style>
+<div class="steam" aria-hidden="true"><i style="left:30%"></i><i style="left:75%;animation-delay:-6s"></i><i style="left:50%;animation-delay:-12s"></i></div>
+<header id="head"><h1 id="title">С Новым годом!</h1><p id="sub">Пора выдохнуть: внутри вечер без дел и спешки</p></header>
+
+<style>
+#env{position:relative;width:var(--w);height:calc(var(--w)*.68);perspective:1200px;z-index:2;cursor:pointer}
+#env>*{position:absolute}
+.back,.front,.flap{inset:0;width:100%;height:100%;transition:transform 1s ease-in,opacity .8s}
+.back{background:#1d110b;border-radius:5px;box-shadow:0 30px 60px #0009}
+#cert{visibility:hidden;left:7%;top:4%;width:86%;height:auto;border-radius:2%/2.7%;transition:transform 1.4s cubic-bezier(.25,.8,.25,1)}
+.flap{transform-origin:50% 0;transition:transform .9s ease-in-out,opacity .8s;z-index:3}
+.seal{left:50%;top:60%;width:19%;transform:translate(-50%,-50%);z-index:4;transition:opacity .6s}
+.s1 .seal{opacity:0}.s1 #cert{visibility:visible}
+.s1 .flap{transform:rotateX(180deg);z-index:0}
+.s2 #cert{transform:translateY(-60%)}
+.s3 .back,.s3 .front{transform:translateY(45%);opacity:0}.s3 .flap{opacity:0}
+.s3 #cert{transform:translateY(-2%) scale(1.25);box-shadow:0 24px 50px #000a}
+.s3{cursor:default!important}
+</style>
+<div id="env">
+ <div class="back"></div>
+ <svg class="flap" viewBox="0 0 100 68" aria-hidden="true"><defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="#4a3020"/><stop offset="1" stop-color="#5b3c28"/></linearGradient></defs><path fill="#0004" d="M1 1h98L52 43.500q-2 1.600-4 0z"/><path fill="url(#f)" stroke="#c99a6899" stroke-width=".25" d="M1 .2h98L52 42q-2 1.600-4 0z"/></svg>
+ <img id="cert" src="cert.jpg" width="1400" height="1036" alt="">
+ <svg class="front" viewBox="0 0 100 68" aria-hidden="true"><defs><linearGradient id="p" x2="0" y2="1"><stop stop-color="#46301f"/><stop offset="1" stop-color="#372317"/></linearGradient></defs><path fill="#3b2518" d="M0 1l50 40 50-40v65.500q0 1.500-1.500 1.500h-97Q0 68 0 66.500z"/><path fill="url(#p)" stroke="#c99a6855" stroke-width=".25" d="M.5 67.700 47.500 35q2.500-1.700 5 0l47 32.700z"/></svg>
+ <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="w" cx=".35" cy=".3"><stop stop-color="#a8483a"/><stop offset="1" stop-color="#6b1f18"/></radialGradient></defs><path fill="#0005" d="M54 11c16-1 26 7 33 18s9 20 6 34-11 24-24 29-27 5-39-2S11 71 10 57s4-26 14-35 18-11 30-11z"/><path fill="url(#w)" d="M52 6c16-1 26 7 33 18s9 20 6 34-11 24-24 29-27 5-39-2S9 66 8 52s4-26 14-35S40 6 52 6z"/><circle cx="50" cy="47" r="30" fill="#752720" stroke="#c26a58" stroke-width="1.200"/><text x="50" y="60" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-weight="600" font-size="40" fill="#e0a08c">Б</text></svg>
+</div>
+
+<style>
+footer{position:relative;z-index:3;width:min(100%,400px);display:grid}
+footer>*{grid-area:1/1;transition:opacity .6s}
+.lock{position:relative;height:64px;border-radius:32px;background:#170d08b3;border:1px solid #c99a6880;align-self:center}
+.lock span{position:absolute;inset:0 16px 0 68px;display:grid;place-items:center;font-size:17px;pointer-events:none}
+#slide{-webkit-appearance:none;appearance:none;position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0 5px;background:none;border-radius:32px;cursor:grab;touch-action:none}
+#slide:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#slide::-webkit-slider-runnable-track{height:52px;background:none}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%23170d08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 26h18M28 19l7 7-7 7'/%3E%3C/svg%3E")}
+#slide::-moz-range-track{background:none}
+#slide::-moz-range-thumb{width:52px;height:52px;border-radius:50%;border:0;background:var(--line) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%23170d08' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 26h18M28 19l7 7-7 7'/%3E%3C/svg%3E")}
+.info{text-align:center;opacity:0;visibility:hidden}
+.info p{margin:0;color:var(--soft);text-wrap:balance}.info a{color:var(--ink);text-underline-offset:4px;text-decoration-color:var(--line);display:inline-block;padding:10px 8px}
+.open .info{opacity:1;visibility:visible}.open .lock{opacity:0;visibility:hidden}
+</style>
+<footer id="foot">
+ <div class="lock"><span id="lbl">Разблокировать отдых</span><input id="slide" type="range" min="0" max="100" value="0" aria-label="Разблокировать отдых: сдвиньте вправо"></div>
+ <div class="info" aria-live="polite"><p>«Берлога», Новосибирск,<br>5-й Трикотажный переулок, 23</p><a href="tel:+73832920709">292-07-09</a><a href="https://berloga-nsk.ru">berloga-nsk.ru</a></div>
+</footer>
+</main>
+<script>{
+const $=i=>document.getElementById(i),env=$('env'),sl=$('slide');
+let done=false;
+function open(){
+ if(done)return;done=true;sl.disabled=true;sl.value=100;
+ env.classList.add('s1');
+ setTimeout(()=>env.classList.add('s2'),800);
+ setTimeout(()=>$('head').classList.add('off'),1500);
+ setTimeout(()=>{env.classList.add('s3');$('foot').classList.add('open');$('title').textContent='Отдых разблокирован';$('sub').textContent='С Новым 2027 годом! Осталось выбрать день';$('head').classList.remove('off');$('cert').alt='Подарочный сертификат «Берлога» на 2500 рублей, № 348, дата 28.12.2026'},2200);
+}
+const fade=()=>$('lbl').style.opacity=1-sl.value/70;
+sl.addEventListener('input',()=>{fade();if(sl.value>=94)open()});
+sl.addEventListener('change',()=>{const back=()=>{if(done)return;sl.value=Math.max(0,sl.value-7);fade();if(+sl.value)requestAnimationFrame(back)};if(!sl.matches(':focus-visible'))back()});
+env.addEventListener('click',open);
+}</script>
+</body></html>
